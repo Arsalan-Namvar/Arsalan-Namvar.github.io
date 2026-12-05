@@ -3,61 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171717">
-  <meta name="description" content="Arsalan Namvar. AI engineer in Tehran, with a background in complex-systems physics. Agent runtimes, network research, Linux tools, and Aternalex.">
+  <meta name="theme-color" content="#141615">
+  <meta name="description" content="Arsalan Namvar — AI engineer, complex-systems physics graduate, and storyteller. Explore my work through a living network.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Arsalan Namvar — AI engineer">
-  <meta property="og:description" content="Reliable agent systems. A physics background. A world in the making. Selected work, research, and personal projects.">
+  <meta property="og:title" content="Arsalan Namvar">
+  <meta property="og:description" content="Agent systems, physics, personal software, and Aternalex — connected.">
   <meta property="og:url" content="https://arsalan-namvar.github.io/">
   <link rel="canonical" href="https://arsalan-namvar.github.io/">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=network-1">
-  <script src="network.js?v=1" defer></script>
-  <title>Arsalan Namvar — AI engineer</title>
+  <link rel="stylesheet" href="styles.css?v=fluid-2">
+  <script src="network.js?v=fluid-2" defer></script>
+  <title>Arsalan Namvar</title>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="header shell" id="top">
-    <a class="wordmark" href="#top" aria-label="Arsalan Namvar home">AN<span aria-hidden="true">/</span></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#research">Research</a><a href="#personal">Off the clock</a><a href="#contact">Contact</a></nav>
-    <a class="cv-link" href="Arsalan_Namvar_CV_2026.pdf">CV <span aria-hidden="true">↗</span></a>
+  <header class="navigation">
+    <a class="home" href="#me" aria-label="Arsalan Namvar, centre of network">AN<span aria-hidden="true">↗</span></a>
+    <nav aria-label="Explore the network"><a href="#engineering">Engineering</a><a href="#physics">Physics</a><a href="#stories">Stories</a><a href="#software">Software</a><a href="#contact">Contact</a></nav>
+    <a class="cv" href="Arsalan_Namvar_CV_2026.pdf">CV ↗</a>
   </header>
-  <main id="main" class="shell">
-    <section class="intro" aria-labelledby="name">
-      <div class="intro-heading"><h1 id="name">Arsalan<br><span>Namvar</span></h1><p class="intro-role">AI engineer in Tehran<br>Physics of complex systems, University of Padua</p></div>
-      <div class="intro-copy"><p class="intro-lead">I build agent systems, study networks, and run long campaigns</p><p>Currently at <strong>Rastaar</strong>, working on orchestration, streaming, durable state, and human review. Outside work, I build Linux tools and a fantasy world called Aternalex.</p><a class="inline-link" href="mailto:arsalan.na.bs@gmail.com">arsalan.na.bs@gmail.com <span aria-hidden="true">↗</span></a></div>
-      <section class="network" aria-label="Explore my work through a personal network" hidden>
-        <div class="network-toolbar"><p id="network-help">Follow a connection, or drag a node</p><div><button id="motion-toggle" type="button" aria-pressed="false">Pause motion</button><button id="network-reset" type="button">Reset layout</button></div></div>
-        <div class="network-layout"><div class="network-stage" role="group" aria-label="Personal network" aria-describedby="network-help network-keyboard"><svg class="network-edges" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"></svg><div class="network-nodes"></div></div><div class="network-detail" aria-live="polite" aria-atomic="true"><h2 id="node-title">Arsalan Namvar</h2><p id="node-description">AI engineer with a background in complex-systems physics. These connections map the work and interests that have shaped me.</p><a id="node-link" href="#work">Explore my work <span aria-hidden="true">↗</span></a></div></div>
-        <p id="network-keyboard" class="network-instructions">Select a node to explore it. Tab or arrow keys move between nodes; Enter selects. Escape returns to the centre.</p>
-      </section>
-    </section>
-
-    <section class="chapter" id="work" aria-labelledby="work-title">
-      <div class="chapter-heading"><h2 id="work-title">Engineering</h2><p class="chapter-aside">AI Engineer, Rastaar<br><span>February 2026 — present</span></p></div>
-      <div class="section-intro"><p>My focus is agent execution: streaming, durable state, human review, and the limits that keep a run under control. Open a project to read about my contribution.</p></div>
-      <div class="project-list">
-        <details class="project" open><summary><span class="project-heading"><span class="project-name">Gomaan Engine</span><span class="project-brief">The runtime behind an AI screenplay workspace.</span></span><span class="expand" aria-hidden="true"></span></summary><div class="project-content"><div class="project-description"><p class="role">Lead contributor &amp; maintainer</p><p>I build and maintain the FastAPI execution service behind Gomaan’s LangGraph / DeepAgents screenplay workflow. Specialist agents work through a shared execution graph, with human-review gates and results streamed to the product.</p><p>The less visible work matters here: cancellation-safe streams, transactional model turns, durable execution identity, cost accounting, structured outputs, and provider error handling.</p></div><dl class="project-facts"><div><dt>Responsibilities</dt><dd>Orchestration, persistence, streaming contracts, runtime safeguards</dd></div><div><dt>Tools</dt><dd>Python · FastAPI · LangGraph · DeepAgents · PostgreSQL · SSE</dd></div></dl></div></details>
-        <details class="project"><summary><span class="project-heading"><span class="project-name">Decomaan</span><span class="project-brief">Director approvals meet concurrent generation.</span></span><span class="expand" aria-hidden="true"></span></summary><div class="project-content"><div class="project-description"><p class="role">Backend &amp; agent-runtime foundation</p><p>I designed the backend foundation for AI-assisted film pre-production: resumable agent runs, signed approval gates, budget controls, and concurrent asset generation.</p><p>Director review is part of the execution model, not an afterthought. The runtime work includes idempotent retries, durable artifacts, Redis leases, circuit breakers, trajectory logging, and generation-provider failover.</p></div><dl class="project-facts"><div><dt>Focus</dt><dd>Human-in-the-loop execution and resilient asset generation</dd></div><div><dt>Tools</dt><dd>FastAPI · LangChain · LangGraph · Redis · MinIO</dd></div></dl></div></details>
-        <details class="project"><summary><span class="project-heading"><span class="project-name">Music Prompt Enhancer</span><span class="project-brief">Rough musical ideas into prompts and lyrics.</span></span><span class="expand" aria-hidden="true"></span></summary><div class="project-content"><div class="project-description"><p class="role">Assistant development</p><p>I developed an asynchronous assistant for shaping musical ideas into production-ready prompts and lyrics, accessible through Telegram.</p><p>The backend keeps conversations isolated and handles durable checkpoints, concurrent requests, retries, and timeouts, with automated tests around those boundaries.</p></div><dl class="project-facts"><div><dt>Focus</dt><dd>Conversation isolation and reliable asynchronous execution</dd></div><div><dt>Tools</dt><dd>LangChain · LangGraph · Telegram · PostgreSQL · Docker</dd></div></dl></div></details>
-        <details class="project"><summary><span class="project-heading"><span class="project-name">Mavara</span><span class="project-brief">Structured card draws, agent-generated interpretation.</span></span><span class="expand" aria-hidden="true"></span></summary><div class="project-content"><div class="project-description"><p class="role">Project overview</p><p>An AI-assisted tarot project with structured draws and narrative workflows. The backend separates card selection, execution, and committed reading results.</p><p>A companion developer console inspects agent requests, run status, and structured responses without exposing backend credentials to the browser.</p></div><dl class="project-facts"><div><dt>Focus</dt><dd>Structured workflows and agent-execution inspection</dd></div><div><dt>Tools</dt><dd>Python · LangGraph · Aegra · Next.js</dd></div></dl></div></details>
-      </div>
-    </section>
-
-    <section class="chapter" id="research" aria-labelledby="research-title">
-      <div class="chapter-heading"><h2 id="research-title">Physics and networks</h2></div>
-      <div class="research-feature"><div class="research-context"><h3>University of Padua</h3><p>M.Sc. Physics of Complex Systems<br>2022–2025 · 28/30</p></div><div class="research-description"><h3>What does a cosmic web have in common with a brain?</h3><p>For my comparative network research, I extracted topologies from ΛCDM simulations and brain / cerebellum imagery, then compared shortest paths, diameter, modularity, and spectral entropy.</p><p>Different physical systems; a common language of graphs, structure, and connectivity.</p></div></div>
-      <div class="research-archive"><h3>Earlier research</h3><article><span class="archive-year">2021</span><h4>Deep learning for quantum mechanics</h4><p>A CNN trained on synthetic 2D potential wells to predict electron ground-state energies.</p></article><article><span class="archive-year">2021</span><h4>Stochastic protein configurations</h4><p>Hydrophobic / polar polymer folding with self-avoiding walks and minimum-energy searches.</p></article><article><span class="archive-year">2020</span><h4>Agent-based models of social discourse</h4><p>Polarization and cognitive-bias propagation on random and scale-free networks.</p></article></div>
-      <div class="education-note"><h3>Earlier education</h3><p>B.Sc. Physics, Shiraz University <span>2017–2021</span><br>M.Sc. Physics, first year at Shiraz University; transferred to Padua <span>2021–2022</span></p></div>
-    </section>
-
-    <section class="chapter" id="personal" aria-labelledby="personal-title">
-      <div class="chapter-heading"><h2 id="personal-title">Away from work</h2></div>
-      <div class="personal-layout"><article class="aternalex" id="aternalex"><div class="world-title"><h3>Aternalex</h3></div><div class="world-description"><p>I’ve been a professional Game Master and storyteller since 2019. Running a long campaign means making room for other people’s choices, resolving conflicts, and keeping a shared world coherent.</p><p>Aternalex is my own fantasy setting. Its atlas connects cities, nations, beliefs, and characters; the <i>Opalescent Game</i> is one of its stories.</p></div></article><div class="personal-tools"><h3>Software I build for myself</h3><article id="syncjetty"><h4><a href="https://github.com/Arsalan-Namvar/syncjetty">SyncJetty <span aria-hidden="true">↗</span></a></h4><p>A native Google Drive client for Arch Linux. Rust, FUSE, streamed files, offline caching, and keyboard-first controls.</p></article><article id="eclipse"><h4><a href="https://github.com/Arsalan-Namvar/eclipse">Eclipse <span aria-hidden="true">↗</span></a></h4><p>My personal Linux desktop, built on Impasto with Hyprland and Quickshell. Configured around the way I actually work.</p></article><article id="weighted-graph"><h4><a href="https://github.com/Arsalan-Namvar/weighted-graph-plugin">Weighted Graph <span aria-hidden="true">↗</span></a></h4><p>An Obsidian plugin that gives frequently linked notes stronger visual connections. TypeScript, weighted edges, incremental indexing.</p></article></div></div>
-    </section>
-
-    <section class="contact chapter" id="contact" aria-labelledby="contact-title"><div class="contact-layout"><div><h2 id="contact-title">Write to me</h2><p>AI systems, research, or a good campaign.</p></div><div class="contact-addresses"><a class="email" href="mailto:arsalan.na.bs@gmail.com">arsalan.na.bs@gmail.com <span aria-hidden="true">↗</span></a><div><a href="https://github.com/Arsalan-Namvar">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/arsalannamvar/">LinkedIn <span aria-hidden="true">↗</span></a><a href="Arsalan_Namvar_CV_2026.pdf">Read my CV <span aria-hidden="true">↗</span></a></div></div></div></section>
+  <main id="network" aria-label="Arsalan Namvar’s interactive portfolio" aria-describedby="instructions">
+    <canvas id="connections" aria-hidden="true"></canvas>
+    <div id="world"></div>
   </main>
-  <footer class="footer shell"><span>Arsalan Namvar / 2026</span><span>Tehran, Iran</span><a href="#top">Back up <span aria-hidden="true">↑</span></a></footer>
+  <footer class="controls">
+    <p id="instructions">Follow a connection · Drag to wander · Scroll to zoom</p>
+    <div class="view-controls" aria-label="Network controls">
+      <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+      <button id="overview" type="button">Overview</button>
+      <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+      <button id="motion" type="button" aria-pressed="false" aria-label="Pause network motion">Pause</button>
+    </div>
+  </footer>
+  <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  <noscript><article class="no-script"><h1>Arsalan Namvar</h1><p>AI engineer at Rastaar, physics graduate from the University of Padua, and storyteller behind Aternalex.</p><p>This spatial portfolio uses JavaScript. You can also <a href="Arsalan_Namvar_CV_2026.pdf">read my CV</a>, <a href="https://github.com/Arsalan-Namvar">visit GitHub</a>, or <a href="mailto:arsalan.na.bs@gmail.com">email me</a>.</p></article></noscript>
 </body>
 </html>

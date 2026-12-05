@@ -1,220 +1,425 @@
 (() => {
   'use strict';
-
-  const root = document.querySelector('.network');
-  const stage = root.querySelector('.network-stage');
-  const nodeLayer = root.querySelector('.network-nodes');
-  const edgeLayer = root.querySelector('.network-edges');
-  const motionButton = document.getElementById('motion-toggle');
-  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-  const compactLayout = matchMedia('(max-width: 700px)');
-  const nodes = [
-    { id: 'me', label: 'Arsalan', title: 'Arsalan Namvar', description: 'AI engineer, physics graduate, and Game Master. This is a map of my work and interests, not a diagram of a single project.', target: '#work', action: 'Explore my work', group: 'me', desktop: [49, 48], mobile: [50, 42] },
-    { id: 'agents', label: 'Agent systems', description: 'At Rastaar I work on the parts that keep agents running: orchestration, streaming, durable execution, cost controls, and human review.', target: '#work', action: 'Read about my engineering work', group: 'agents', desktop: [29, 28], mobile: [50, 24] },
-    { id: 'physics', label: 'Physics', description: 'I studied the physics of complex systems at the University of Padua. Network structure connects much of my earlier research, from brains to social dynamics.', target: '#research', action: 'Explore my research', group: 'physics', desktop: [70, 24], mobile: [84, 25] },
-    { id: 'stories', label: 'Storytelling', description: 'I have worked as a professional Game Master and storyteller since 2019. Long campaigns are collaborative: people make choices, and the world has to respond.', target: '#aternalex', action: 'Meet Aternalex', group: 'stories', desktop: [28, 73], mobile: [16, 43] },
-    { id: 'tools', label: 'Personal software', description: 'The other side of my programming: building the desktop, storage tools, and knowledge tools I want to use myself.', target: '#personal', action: 'Explore my personal projects', group: 'tools', desktop: [69, 68], mobile: [50, 76] },
-    { id: 'gomaan', label: 'Gomaan', title: 'Gomaan Engine', description: 'Lead contributor and maintainer of the FastAPI execution service behind a multi-agent screenplay workflow. My work covers orchestration, persistence, streaming contracts, and runtime safeguards.', target: '#work', project: 0, action: 'Open Gomaan project notes', group: 'agents', desktop: [12, 10], mobile: [16, 7] },
-    { id: 'decomaan', label: 'Decomaan', description: 'The backend and agent-runtime foundation for film pre-production: resumable runs, director approval gates, concurrent asset generation, and provider failover.', target: '#work', project: 1, action: 'Open Decomaan project notes', group: 'agents', desktop: [10, 32], mobile: [50, 7] },
-    { id: 'music', label: 'Music assistant', description: 'An asynchronous Telegram assistant that develops rough musical ideas into prompts and lyrics, with isolated conversations and durable checkpoints.', target: '#work', project: 2, action: 'Open music assistant notes', group: 'agents', desktop: [12, 53], mobile: [84, 7] },
-    { id: 'mavara', label: 'Mavara', description: 'AI-assisted tarot interpretation with structured draws, narrative workflows, and a developer console for inspecting agent execution.', target: '#work', project: 3, action: 'Open Mavara project notes', group: 'agents', desktop: [34, 8], mobile: [16, 24] },
-    { id: 'cosmic', label: 'Cosmic web & brain', description: 'At Padua I compared network topologies extracted from cosmological simulations and brain imagery: shortest paths, diameter, modularity, and spectral entropy.', target: '#research', action: 'Read about the research', group: 'physics', desktop: [87, 10], mobile: [84, 53] },
-    { id: 'aternalex', label: 'Aternalex', description: 'My fantasy setting, built through an atlas of cities, nations, beliefs, and people. The Opalescent Game is one of its stories.', target: '#aternalex', action: 'Read about Aternalex', group: 'stories', desktop: [12, 88], mobile: [16, 62] },
-    { id: 'syncjetty', label: 'SyncJetty', description: 'A native Google Drive client for Arch Linux, written in Rust. Streamed files through FUSE, offline caching, and keyboard-first controls.', target: '#syncjetty', action: 'Read about SyncJetty', group: 'tools', desktop: [88, 47], mobile: [84, 63] },
-    { id: 'eclipse', label: 'Eclipse', description: 'My personal Linux desktop, derived from Impasto and built with Hyprland and Quickshell. Configured around my everyday workflows.', target: '#eclipse', action: 'Read about Eclipse', group: 'tools', desktop: [88, 71], mobile: [84, 91] },
-    { id: 'weighted', label: 'Weighted Graph', description: 'An Obsidian plugin that visualizes how often notes connect. Weighted edges and incremental indexing make the graph more informative.', target: '#weighted-graph', action: 'Read about Weighted Graph', group: 'tools', desktop: [73, 91], mobile: [16, 91] }
+  const surface = document.getElementById('network');
+  const world = document.getElementById('world');
+  const canvas = document.getElementById('connections');
+  const ctx = canvas.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 700px)');
+  const motion = document.getElementById('motion');
+  const data = [
+    ['me', 'Arsalan Namvar', 'AI engineer · Physicist · Storyteller', 0, 0, 'identity', [
+      'I build agent systems at Rastaar. Before that, I studied the physics of complex systems at the University of Padua.',
+      'Networks run through my work: agents that collaborate, patterns shared by brains and the cosmic web, and the people and places of Aternalex.'
+    ]],
+    ['engineering', 'Engineering', 'Agents that can finish what they start', -620, -280, 'branch', [
+      'At Rastaar, I work on orchestration, streaming, durable execution, and human review. Since February 2026.',
+      'Most of my work happens where a convincing demo becomes a dependable system: cancellation, retries, model failures, budgets, and state that survives interruptions.'
+    ]],
+    ['physics', 'Physics', 'Structure across very different scales', 600, -330, 'branch', [
+      'M.Sc. in Physics of Complex Systems, University of Padua, 2022–2025. My research compares networks extracted from cosmological simulations and brain imagery.',
+      'Earlier: B.Sc. in Physics at Shiraz University, 2017–2021, followed by a first master’s year there before transferring to Padua.'
+    ]],
+    ['stories', 'Stories', 'Worlds made with other people', -590, 420, 'branch story', [
+      'I’ve been a professional Game Master and storyteller since 2019. A long campaign depends on other people’s choices, resolving conflicts, and keeping a shared world coherent.',
+      'Aternalex is the world I keep returning to.'
+    ]],
+    ['software', 'Personal software', 'Tools I want to use myself', 630, 400, 'branch', [
+      'A Linux desktop, a native cloud-storage client, and a different way to see a knowledge graph. Small frustrations tend to become personal software projects.'
+    ]],
+    ['gomaan', 'Gomaan', 'A runtime for collaborative screenwriting', -1120, -450, '', [
+      'Lead contributor and maintainer of the FastAPI execution service behind a LangGraph / DeepAgents screenplay workflow. Specialist agents share an execution graph with human-review gates and streamed results.',
+      'My work includes cancellation-safe streams, transactional model turns, durable execution identity, cost accounting, structured outputs, and provider error handling.'
+    ]],
+    ['decomaan', 'Decomaan', 'Film pre-production, with the director in control', -1030, -40, '', [
+      'I designed the backend foundation for AI-assisted film pre-production: resumable agent runs, signed approval gates, budget controls, and concurrent asset generation.',
+      'Director review is part of execution itself. The runtime includes idempotent retries, durable artifacts, Redis leases, circuit breakers, trajectory logging, and generation-provider failover.'
+    ]],
+    ['music', 'Music assistant', 'From a rough idea to prompts and lyrics', -590, -700, '', [
+      'I developed an asynchronous Telegram assistant for shaping musical ideas into production-ready prompts and lyrics.',
+      'Isolated conversations, durable PostgreSQL checkpoints, concurrent requests, retries, and timeouts sit behind the LangChain / LangGraph workflow.'
+    ]],
+    ['mavara', 'Mavara', 'Card draws become narratives', -140, -610, '', [
+      'An AI-assisted tarot project with structured draws and narrative workflows. Its backend separates card selection, execution, and committed reading results.',
+      'A companion Next.js developer console inspects agent requests, run status, and structured responses without exposing backend credentials to the browser.'
+    ]],
+    ['cosmic', 'Cosmic web & brain', 'Different systems, shared topology', 1130, -480, '', [
+      'For my comparative network research at Padua, I extracted topologies from ΛCDM simulations and brain / cerebellum imagery.',
+      'I compared shortest paths, diameter, modularity, and spectral entropy: a common language for structure and connectivity across very different physical systems.'
+    ]],
+    ['quantum', 'Learning quantum mechanics', 'Neural networks meet potential wells', 610, -760, '', [
+      'In 2021, I trained a convolutional neural network on synthetic two-dimensional potential wells to predict electron ground-state energies.'
+    ]],
+    ['social', 'Social dynamics', 'How opinions move through networks', 1120, -30, '', [
+      'Agent-based models of social discourse, studied in 2020: polarization and cognitive-bias propagation on random and scale-free networks.'
+    ]],
+    ['protein', 'Protein configurations', 'A stochastic search for structure', 110, -940, '', [
+      'In 2021, I explored hydrophobic / polar polymer folding with self-avoiding walks and minimum-energy searches.'
+    ]],
+    ['aternalex', 'Aternalex', 'An atlas that keeps becoming a story', -1060, 540, 'story', [
+      'My own fantasy setting. Its atlas connects cities, nations, beliefs, and characters; the Opalescent Game is one of its stories.',
+      'It is built for play: a world that has to stay coherent while the people inside it make unexpected choices.'
+    ]],
+    ['syncjetty', 'SyncJetty', 'Google Drive, native to my desktop', 1130, 290, '', [
+      'A native Google Drive client for Arch Linux, written in Rust. Streamed files through FUSE, offline caching, and keyboard-first controls.'
+    ], ['https://github.com/Arsalan-Namvar/syncjetty', 'Explore the source ↗']],
+    ['eclipse', 'Eclipse', 'A desktop organised around my habits', 1030, 700, '', [
+      'My personal Linux desktop, derived from Impasto and built with Hyprland and Quickshell. Configured around the way I actually work.'
+    ], ['https://github.com/Arsalan-Namvar/eclipse', 'Explore the source ↗']],
+    ['weighted', 'Weighted Graph', 'Connections have different strengths', 460, 840, '', [
+      'An Obsidian plugin that gives frequently linked notes stronger visual connections. TypeScript, weighted edges, and incremental indexing.'
+    ], ['https://github.com/Arsalan-Namvar/weighted-graph-plugin', 'Explore the source ↗']],
+    ['contact', 'Let’s talk', 'AI systems, research, or a good campaign', -120, 650, 'branch', [
+      'Based in Tehran. You can reach me by email, or find my public work on GitHub.'
+    ], ['mailto:arsalan.na.bs@gmail.com', 'arsalan.na.bs@gmail.com ↗']]
   ];
-  const relationships = [
-    ['me', 'agents'], ['me', 'physics'], ['me', 'stories'], ['me', 'tools'],
-    ['agents', 'gomaan'], ['agents', 'decomaan'], ['agents', 'music'], ['agents', 'mavara'],
-    ['physics', 'cosmic'], ['stories', 'aternalex'], ['tools', 'syncjetty'], ['tools', 'eclipse'], ['tools', 'weighted'],
-    ['gomaan', 'stories'], ['physics', 'weighted'], ['stories', 'music']
+  const links = [
+    ['me', 'engineering'], ['me', 'physics'], ['me', 'stories'], ['me', 'software'], ['me', 'contact'],
+    ['engineering', 'gomaan'], ['engineering', 'decomaan'], ['engineering', 'music'], ['engineering', 'mavara'],
+    ['physics', 'cosmic'], ['physics', 'quantum'], ['physics', 'social'], ['physics', 'protein'],
+    ['stories', 'aternalex'], ['software', 'syncjetty'], ['software', 'eclipse'], ['software', 'weighted'],
+    ['stories', 'gomaan'], ['physics', 'weighted'], ['music', 'stories'], ['social', 'stories']
   ];
+  const nodes = data.map(([id, title, subtitle, x, y, kind, paragraphs, external]) => ({
+    id, title, subtitle, x, y, homeX: x, homeY: y, vx: 0, vy: 0, kind, paragraphs, external, width: 0, height: 0
+  }));
   const byId = new Map(nodes.map(node => [node.id, node]));
-  let selected = 'me';
-  let preview = null;
-  let paused = motionPreference.matches;
-  let inView = false;
-  let frame = null;
-  let lastTime = 0;
-  let elapsed = 0;
-  let width = 0;
-  let height = 0;
-  let drag = null;
-  let suppressClick = null;
+  const edges = links.map(([a, b]) => ({ a: byId.get(a), b: byId.get(b), length: Math.hypot(byId.get(a).x - byId.get(b).x, byId.get(a).y - byId.get(b).y) }));
+  const camera = { x: 0, y: 0, scale: 1, tx: 0, ty: 0, ts: 1 };
+  let width = innerWidth, height = innerHeight;
+  let active = byId.get('me'), hover = null, paused = reduced.matches;
+  let cameraNode = active;
+  let frame = null, last = 0, time = 0, autoCamera = true, suppressed = false;
+  const pointers = new Map();
+  let gesture = null;
 
-  const edges = relationships.map(([source, target]) => {
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.classList.toggle('cross-link', byId.get(source).group !== byId.get(target).group && source !== 'me');
-    edgeLayer.append(line);
-    return { source: byId.get(source), target: byId.get(target), line };
-  });
-
-  function highlight() {
-    const active = preview || selected;
-    const neighbours = new Set([active]);
-    for (const edge of edges) {
-      const connected = edge.source.id === active || edge.target.id === active;
-      edge.line.classList.toggle('is-connected', connected);
-      if (connected) {
-        neighbours.add(edge.source.id);
-        neighbours.add(edge.target.id);
-      }
-    }
-    for (const node of nodes) {
-      node.button.classList.toggle('is-selected', node.id === selected);
-      node.button.classList.toggle('is-related', neighbours.has(node.id));
-      node.button.setAttribute('aria-pressed', String(node.id === selected));
+  function neighbours(node) {
+    return edges.filter(e => e.a === node || e.b === node).map(e => e.a === node ? e.b : e.a);
+  }
+  function measure(node) {
+    node.width = node.element.offsetWidth;
+    node.height = node.element.offsetHeight;
+  }
+  function mark() {
+    const related = new Set(neighbours(hover || active));
+    for (const node of nodes) node.element.classList.toggle('related', related.has(node));
+    for (const link of document.querySelectorAll('nav a')) {
+      if (link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     }
   }
-
-  function selectNode(node) {
-    selected = node.id;
-    preview = null;
-    document.getElementById('node-title').textContent = node.title || node.label;
-    document.getElementById('node-description').textContent = node.description;
-    const link = document.getElementById('node-link');
-    link.href = node.target;
-    link.textContent = `${node.action} ↗`;
-    highlight();
+  function focusCamera(node) {
+    cameraNode = node;
+    camera.ts = Math.min(node.id === 'me' ? .82 : 1, (width - (mobile.matches ? 50 : 160)) / node.width, (height - 240) / node.height);
+    camera.ts = Math.max(.2, camera.ts);
+    camera.tx = -node.x;
+    camera.ty = -node.y;
+    autoCamera = true;
   }
-
-  function render() {
-    for (let i = 0; i < nodes.length; i++) {
-      const node = nodes[i];
-      const moving = !paused && !motionPreference.matches && node.id !== 'me' && drag?.node !== node;
-      const offsetX = moving ? Math.sin(elapsed * .45 + i * 1.7) * 4 : 0;
-      const offsetY = moving ? Math.cos(elapsed * .35 + i * 1.3) * 5 : 0;
-      node.x = Math.min(width - node.halfWidth, Math.max(node.halfWidth, node.baseX + offsetX));
-      node.y = Math.min(height - 35, Math.max(35, node.baseY + offsetY));
-      node.button.style.transform = `translate(${node.x}px, ${node.y}px) translate(-50%, -50%)`;
+  function openNode(node, moveFocus = false) {
+    active = node;
+    for (const other of nodes) {
+      const open = other === node;
+      other.element.classList.toggle('open', open);
+      other.button.setAttribute('aria-expanded', String(open));
+      other.content.hidden = !open;
+      measure(other);
     }
-    for (const edge of edges) {
-      edge.line.setAttribute('x1', edge.source.x);
-      edge.line.setAttribute('y1', edge.source.y);
-      edge.line.setAttribute('x2', edge.target.x);
-      edge.line.setAttribute('y2', edge.target.y);
-    }
+    focusCamera(node);
+    mark();
+    document.getElementById('announcement').textContent = `${node.title} opened. ${neighbours(node).map(n => n.title).join(', ')} connected.`;
+    if (moveFocus) node.button.focus({ preventScroll: true });
+    wake();
   }
-
-  function layout() {
-    const bounds = stage.getBoundingClientRect();
-    width = bounds.width;
-    height = bounds.height;
-    edgeLayer.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    for (const node of nodes) {
-      const position = compactLayout.matches ? node.mobile : node.desktop;
-      node.baseX = width * position[0] / 100;
-      node.baseY = height * position[1] / 100;
-      node.halfWidth = node.button.offsetWidth / 2 + 3;
-    }
-    render();
-  }
-
-  function tick(time) {
-    elapsed += lastTime ? Math.min((time - lastTime) / 1000, .05) : 0;
-    lastTime = time;
-    render();
-    frame = requestAnimationFrame(tick);
-  }
-
-  function updateMotion() {
-    if (frame !== null) cancelAnimationFrame(frame);
-    frame = null;
-    lastTime = 0;
-    motionButton.disabled = motionPreference.matches;
-    motionButton.textContent = motionPreference.matches ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion';
-    motionButton.setAttribute('aria-pressed', String(paused || motionPreference.matches));
-    root.dataset.motion = paused || motionPreference.matches ? 'paused' : 'running';
-    if (!paused && !motionPreference.matches && inView && !document.hidden) frame = requestAnimationFrame(tick);
-  }
-
   for (const node of nodes) {
+    const article = document.createElement('article');
+    article.className = `node ${node.kind}`;
+    article.id = node.id;
+    article.dataset.node = node.id;
     const button = document.createElement('button');
+    button.className = 'node-heading';
     button.type = 'button';
-    button.className = `network-node node-${node.group}`;
-    button.dataset.node = node.id;
-    button.textContent = node.label;
-    button.setAttribute('aria-label', `Explore ${node.title || node.label}`);
-    button.setAttribute('aria-controls', 'node-title node-description node-link');
-    node.button = button;
-    nodeLayer.append(button);
-
-    button.addEventListener('pointerenter', () => { preview = node.id; highlight(); });
-    button.addEventListener('pointerleave', () => { preview = null; highlight(); });
+    button.setAttribute('aria-controls', `${node.id}-content`);
+    const title = document.createElement(node.id === 'me' ? 'h1' : 'span');
+    title.className = 'node-title';
+    title.textContent = node.title;
+    const subtitle = document.createElement('span');
+    subtitle.className = 'node-subtitle';
+    subtitle.textContent = node.subtitle;
+    button.append(title, subtitle);
+    const content = document.createElement('div');
+    content.id = `${node.id}-content`;
+    content.className = 'node-content';
+    for (const text of node.paragraphs) {
+      const p = document.createElement('p');
+      p.textContent = text;
+      content.append(p);
+    }
+    const outbound = node.id === 'contact' ? [node.external, ['https://github.com/Arsalan-Namvar', 'GitHub ↗'], ['https://www.linkedin.com/in/arsalannamvar/', 'LinkedIn ↗'], ['Arsalan_Namvar_CV_2026.pdf', 'Read my CV ↗']] : node.external ? [node.external] : [];
+    for (const [url, label] of outbound) {
+      const p = document.createElement('p'), a = document.createElement('a');
+      a.href = url;
+      a.textContent = label;
+      p.append(a);
+      content.append(p);
+    }
+    const related = document.createElement('div');
+    related.className = 'connections';
+    for (const next of neighbours(node)) {
+      const a = document.createElement('a');
+      a.href = `#${next.id}`;
+      a.textContent = `${next.title} ↗`;
+      related.append(a);
+    }
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'close-node';
+    close.textContent = 'Return to the whole network ↗';
+    close.addEventListener('click', overview);
+    content.append(related, close);
+    article.append(button, content);
+    world.append(article);
+    Object.assign(node, { element: article, button, content });
     button.addEventListener('click', event => {
-      if (suppressClick === node.id) {
-        suppressClick = null;
-        event.preventDefault();
-        return;
-      }
-      selectNode(node);
+      if (suppressed) { event.preventDefault(); return; }
+      if (active === node && node.element.classList.contains('open')) overview();
+      else navigate(node.id);
+    });
+    button.addEventListener('pointerenter', () => { hover = node; mark(); wake(); });
+    button.addEventListener('pointerleave', () => { hover = null; mark(); wake(); });
+    button.addEventListener('focus', () => {
+      if (gesture) return;
+      if (node !== active || !autoCamera) { focusCamera(node); wake(); }
     });
     button.addEventListener('keydown', event => {
-      const direction = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-      if (direction) {
-        event.preventDefault();
-        const index = nodes.indexOf(node);
-        nodes[(index + direction + nodes.length) % nodes.length].button.focus();
-      } else if (event.key === 'Escape') {
-        selectNode(nodes[0]);
-        nodes[0].button.focus();
-      }
-    });
-    button.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0) return;
-      suppressClick = null;
-      drag = { node, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, baseX: node.x, baseY: node.y, moved: false };
-      button.setPointerCapture(event.pointerId);
-      button.classList.add('is-dragging');
-    });
-    button.addEventListener('pointermove', event => {
-      if (!drag || drag.node !== node || drag.pointerId !== event.pointerId) return;
-      const dx = event.clientX - drag.startX;
-      const dy = event.clientY - drag.startY;
-      if (!drag.moved && Math.hypot(dx, dy) < 6) return;
-      drag.moved = true;
-      node.baseX = Math.min(width - node.halfWidth, Math.max(node.halfWidth, drag.baseX + dx));
-      node.baseY = Math.min(height - 35, Math.max(35, drag.baseY + dy));
-      render();
-    });
-    const endDrag = event => {
-      if (!drag || drag.node !== node || drag.pointerId !== event.pointerId) return;
-      if (drag.moved) suppressClick = node.id;
-      drag = null;
-      button.classList.remove('is-dragging');
-      if (button.hasPointerCapture(event.pointerId)) button.releasePointerCapture(event.pointerId);
-    };
-    button.addEventListener('pointerup', endDrag);
-    button.addEventListener('pointercancel', endDrag);
-    button.addEventListener('lostpointercapture', endDrag);
-  }
-
-  document.getElementById('node-link').addEventListener('click', event => {
-    const node = byId.get(selected);
-    if (node.project !== undefined) {
+      const direction = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[event.key];
+      if (!direction) return;
       event.preventDefault();
-      const project = document.querySelectorAll('.project')[node.project];
-      project.open = true;
-      project.scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth', block: 'start' });
-      project.querySelector('summary').focus({ preventScroll: true });
+      let best = null, score = Infinity;
+      for (const other of nodes) {
+        if (other === node) continue;
+        const dx = other.x - node.x, dy = other.y - node.y;
+        const forward = dx * direction[0] + dy * direction[1];
+        if (forward <= 0) continue;
+        const value = Math.hypot(dx, dy) + Math.abs(dx * direction[1] - dy * direction[0]) * 2;
+        if (value < score) { score = value; best = other; }
+      }
+      best?.button.focus({ preventScroll: true });
+    });
+  }
+  function navigate(id, moveFocus = false) {
+    if (!byId.has(id)) return;
+    if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+    openNode(byId.get(id), moveFocus);
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !byId.has(link.hash.slice(1))) return;
+    event.preventDefault();
+    navigate(link.hash.slice(1), true);
+  });
+  function overview() {
+    for (const node of nodes) {
+      node.element.classList.remove('open');
+      node.content.hidden = true;
+      node.button.setAttribute('aria-expanded', 'false');
+      measure(node);
     }
+    const left = Math.min(...nodes.map(n => n.x - n.width / 2)) - 80;
+    const right = Math.max(...nodes.map(n => n.x + n.width / 2)) + 80;
+    const top = Math.min(...nodes.map(n => n.y - n.height / 2)) - 60;
+    const bottom = Math.max(...nodes.map(n => n.y + n.height / 2)) + 60;
+    camera.ts = Math.min((width - 70) / (right - left), (height - 230) / (bottom - top), 1);
+    camera.tx = -(left + right) / 2;
+    camera.ty = -(top + bottom) / 2;
+    autoCamera = false;
+    document.getElementById('overview').focus({ preventScroll: true });
+    wake();
+  }
+  function resize() {
+    width = innerWidth; height = innerHeight;
+    const ratio = Math.min(devicePixelRatio, 2);
+    canvas.width = width * ratio; canvas.height = height * ratio;
+    canvas.style.width = `${width}px`; canvas.style.height = `${height}px`;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    for (const node of nodes) measure(node);
+    if (autoCamera) focusCamera(active); else overview();
+    wake();
+  }
+  function zoom(factor, x = width / 2, y = height / 2) {
+    const next = Math.max(.16, Math.min(1.65, camera.ts * factor));
+    const px = x - width / 2, py = y - height / 2;
+    camera.tx += px / next - px / camera.ts;
+    camera.ty += py / next - py / camera.ts;
+    camera.ts = next;
+    autoCamera = false;
+    wake();
+  }
+  surface.addEventListener('wheel', event => {
+    event.preventDefault();
+    zoom(Math.exp(-Math.max(-100, Math.min(100, event.deltaY)) * .002), event.clientX, event.clientY);
+  }, { passive: false });
+  function beginGesture() {
+    const points = [...pointers.values()];
+    if (points.length === 2) {
+      gesture = { type: 'pinch', distance: Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y), x: (points[0].x + points[1].x) / 2, y: (points[0].y + points[1].y) / 2 };
+    }
+  }
+  surface.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || event.target.closest('a, .close-node')) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 2) { beginGesture(); return; }
+    const article = event.target.closest('.node');
+    const node = article ? byId.get(article.id) : null;
+    gesture = { type: node ? 'node' : 'pan', node, x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY, moved: false };
+    suppressed = false;
   });
-  motionButton.addEventListener('click', () => { paused = !paused; updateMotion(); });
-  document.getElementById('network-reset').addEventListener('click', () => {
-    elapsed = 0;
-    selectNode(nodes[0]);
-    layout();
+  surface.addEventListener('pointermove', event => {
+    if (!pointers.has(event.pointerId) || !gesture) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (gesture.type === 'pinch') {
+      const points = [...pointers.values()];
+      if (points.length !== 2) return;
+      const distance = Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+      const x = (points[0].x + points[1].x) / 2, y = (points[0].y + points[1].y) / 2;
+      if (gesture.distance > 0) zoom(distance / gesture.distance, x, y);
+      camera.tx += (x - gesture.x) / camera.ts;
+      camera.ty += (y - gesture.y) / camera.ts;
+      Object.assign(gesture, { distance, x, y });
+      suppressed = true;
+    } else {
+      if (!gesture.moved && Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY) < 6) return;
+      gesture.moved = true;
+      suppressed = true;
+      surface.setPointerCapture(event.pointerId);
+      const dx = (event.clientX - gesture.x) / camera.scale, dy = (event.clientY - gesture.y) / camera.scale;
+      if (gesture.node) {
+        gesture.node.x += dx; gesture.node.y += dy;
+        gesture.node.vx = 0; gesture.node.vy = 0;
+        gesture.node.element.classList.add('moving');
+      } else { camera.tx += dx; camera.ty += dy; }
+      gesture.x = event.clientX; gesture.y = event.clientY;
+    }
+    autoCamera = false;
+    surface.classList.add('dragging');
+    wake();
   });
-  motionPreference.addEventListener('change', () => { paused = motionPreference.matches; updateMotion(); render(); });
-  document.addEventListener('visibilitychange', updateMotion);
-  new IntersectionObserver(entries => {
-    inView = entries[0].isIntersecting;
-    updateMotion();
-  }).observe(stage);
-  root.hidden = false;
-  new ResizeObserver(layout).observe(stage);
-  selectNode(nodes[0]);
-  layout();
+  function endPointer(event) {
+    pointers.delete(event.pointerId);
+    if (gesture?.node) gesture.node.element.classList.remove('moving');
+    if (surface.hasPointerCapture(event.pointerId)) surface.releasePointerCapture(event.pointerId);
+    gesture = null;
+    surface.classList.remove('dragging');
+    if (pointers.size) { pointers.clear(); }
+    setTimeout(() => { suppressed = false; }, 0);
+    wake();
+  }
+  window.addEventListener('pointerup', endPointer);
+  window.addEventListener('pointercancel', endPointer);
+  function updateMotion() {
+    motion.disabled = reduced.matches;
+    motion.textContent = reduced.matches ? 'Still' : paused ? 'Play' : 'Pause';
+    motion.setAttribute('aria-pressed', String(paused));
+    motion.setAttribute('aria-label', paused ? 'Resume network motion' : 'Pause network motion');
+    wake();
+  }
+  motion.addEventListener('click', () => { paused = !paused; updateMotion(); });
+  reduced.addEventListener('change', () => { paused = reduced.matches; updateMotion(); });
+  document.getElementById('overview').addEventListener('click', overview);
+  document.getElementById('zoom-in').addEventListener('click', () => zoom(1.25));
+  document.getElementById('zoom-out').addEventListener('click', () => zoom(.8));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { overview(); }
+    if (event.key === 'Home' && !event.target.closest('a')) { event.preventDefault(); navigate('me', true); }
+  });
+  window.addEventListener('popstate', () => openNode(byId.get(location.hash.slice(1)) || byId.get('me')));
+  window.addEventListener('hashchange', () => openNode(byId.get(location.hash.slice(1)) || byId.get('me')));
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && frame !== null) { cancelAnimationFrame(frame); frame = null; }
+    else wake();
+  });
+
+  function physics(dt) {
+    let moving = false;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      if (gesture?.node === a) continue;
+      const drift = paused || reduced.matches ? 0 : 13;
+      let fx = (a.homeX + Math.sin(time * .24 + i * 1.8) * drift - a.x) * .0014;
+      let fy = (a.homeY + Math.cos(time * .2 + i * 1.4) * drift - a.y) * .0014;
+      for (const edge of edges) {
+        const b = edge.a === a ? edge.b : edge.b === a ? edge.a : null;
+        if (!b) continue;
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const distance = Math.hypot(dx, dy) || 1;
+        const pull = (distance - edge.length) * .0007 / distance;
+        fx += dx * pull;
+        fy += dy * pull;
+      }
+      for (const b of nodes) {
+        if (a === b) continue;
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const overlapX = (a.width + b.width) / 2 + 95 - Math.abs(dx);
+        const overlapY = (a.height + b.height) / 2 + 85 - Math.abs(dy);
+        if (overlapX > 0 && overlapY > 0) {
+          if (overlapX < overlapY) fx += Math.sign(dx || 1) * overlapX * .012;
+          else fy += Math.sign(dy || 1) * overlapY * .012;
+        }
+      }
+      a.vx = (a.vx + fx * dt) * Math.pow(.79, dt);
+      a.vy = (a.vy + fy * dt) * Math.pow(.79, dt);
+      if (Math.abs(a.vx) + Math.abs(a.vy) > .015) moving = true;
+      a.x += a.vx * dt; a.y += a.vy * dt;
+    }
+    return moving;
+  }
+  function render(now) {
+    frame = null;
+    const dt = last ? Math.min((now - last) / 16.667, 2) : 1;
+    last = now;
+    time += dt / 60;
+    const moving = physics(dt);
+    if (autoCamera && !gesture) { camera.tx = -cameraNode.x; camera.ty = -cameraNode.y; }
+    const ease = reduced.matches ? 1 : 1 - Math.pow(.83, dt);
+    camera.x += (camera.tx - camera.x) * ease;
+    camera.y += (camera.ty - camera.y) * ease;
+    camera.scale += (camera.ts - camera.scale) * ease;
+    const cameraMoving = Math.abs(camera.tx - camera.x) + Math.abs(camera.ty - camera.y) + Math.abs(camera.ts - camera.scale) * 100 > .05;
+    const s = camera.scale;
+    world.style.transform = `translate(${width / 2 + camera.x * s}px, ${height / 2 + camera.y * s}px) scale(${s})`;
+    for (const node of nodes) node.element.style.transform = `translate(${node.x - node.width / 2}px, ${node.y - node.height / 2}px)`;
+    ctx.clearRect(0, 0, width, height);
+    ctx.save();
+    ctx.translate(width / 2 + camera.x * s, height / 2 + camera.y * s);
+    ctx.scale(s, s);
+    const highlighted = hover || active;
+    for (const [index, edge] of edges.entries()) {
+      const { a, b } = edge;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const connected = a === highlighted || b === highlighted;
+      ctx.lineWidth = (connected ? 1.1 : .65) / s;
+      ctx.strokeStyle = connected ? '#b7987b88' : '#71827255';
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.bezierCurveTo(a.x + dx * .45 - dy * .08, a.y + dy * .25, b.x - dx * .4 - dy * .08, b.y - dy * .2, b.x, b.y);
+      ctx.stroke();
+      if (!paused && !reduced.matches && connected) {
+        const t = (time * .07 + index * .17) % 1, u = 1 - t;
+        const x = u * u * u * a.x + 3 * u * u * t * (a.x + dx * .45 - dy * .08) + 3 * u * t * t * (b.x - dx * .4 - dy * .08) + t * t * t * b.x;
+        const y = u * u * u * a.y + 3 * u * u * t * (a.y + dy * .25) + 3 * u * t * t * (b.y - dy * .2) + t * t * t * b.y;
+        ctx.fillStyle = '#d7b79c';
+        ctx.beginPath(); ctx.arc(x, y, 1.8 / s, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+    if ((!paused && !reduced.matches) || moving || cameraMoving || gesture) wake();
+  }
+  function wake() {
+    if (frame === null && !document.hidden) frame = requestAnimationFrame(render);
+  }
+  openNode(byId.get(location.hash.slice(1)) || active);
+  resize();
+  camera.x = camera.tx; camera.y = camera.ty; camera.scale = camera.ts;
   updateMotion();
 })();
