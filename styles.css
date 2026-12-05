@@ -49,8 +49,8 @@ nav a[aria-current] { color: var(--text); }
 .node-subtitle { display: block; margin-top: 9px; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 275px; }
 .node.branch .node-title { font-size: 40px; letter-spacing: -1.7px; }
 .node.branch .node-icon { top: 19px; width: 28px; height: 28px; }
-.node.identity { width: 560px; max-width: 560px; }
-.node.identity .node-heading { display: grid; grid-template-columns: minmax(0, 1fr) 240px; align-items: center; gap: 20px 12px; width: 100%; padding-left: 0; }
+.node.identity { width: 720px; max-width: 720px; }
+.node.identity .node-heading { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: center; gap: 20px 12px; width: 100%; padding-left: 0; }
 .identity-portrait { display: block; grid-column: 2; grid-row: 1; pointer-events: none; }
 .identity-portrait img { display: block; width: 100%; height: auto; }
 .node.identity .node-title { grid-column: 1; grid-row: 1; font-family: Georgia, 'Times New Roman', serif; font-size: 72px; line-height: .96; letter-spacing: -4px; }
@@ -59,7 +59,7 @@ nav a[aria-current] { color: var(--text); }
 .node.identity .node-content p { font-size: 17px; }
 .node-content { display: none; padding: 13px 0 3px 40px; font-size: 16px; line-height: 1.8; }
 .node.open { width: 430px; z-index: 2; }
-.node.identity.open { width: 560px; }
+.node.identity.open { width: 720px; }
 .node.open .node-content { display: block; animation: appear .35s ease both; }
 .node.open > .node-heading .node-title { color: var(--accent); }
 .node.identity > .node-heading .node-title { color: var(--text); }
@@ -97,8 +97,9 @@ nav a[aria-current] { color: var(--text); }
   .view-controls button { height: 42px; }
   .node-illustration { height: 82px; margin: 0 0 16px; }
   .node.open, .node.identity, .node.identity.open { width: 350px; }
-  .node.identity .node-heading { grid-template-columns: minmax(0, 1fr) 160px; }
-  .node.identity .node-title { font-size: 48px; letter-spacing: -2px; }
+  .node.identity .node-heading { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .node.identity .identity-portrait { grid-column: 1; grid-row: 1; width: 260px; justify-self: center; }
+  .node.identity .node-title { grid-row: 2; font-size: 48px; letter-spacing: -2px; }
   .node.branch .node-title { font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
