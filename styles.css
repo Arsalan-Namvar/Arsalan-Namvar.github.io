@@ -21,8 +21,10 @@ nav a[aria-current] { color: var(--text); }
 #connections { position: absolute; inset: 0; pointer-events: none; }
 #network::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 38%, #090c0b66 100%); }
 #world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
-.node { position: absolute; top: 0; left: 0; width: max-content; max-width: 430px; cursor: default; isolation: isolate; transition: opacity .45s; }
-#world.has-focus .node:not(.open):not(.related):not(:focus-within):not(:hover) { opacity: .7; }
+.node { position: absolute; top: 0; left: 0; width: max-content; max-width: 430px; cursor: default; isolation: isolate; opacity: var(--arrival, 1); transition: opacity .45s; }
+#world.has-focus .node:not(.open):not(.related):not(:focus-within):not(:hover) { opacity: calc(var(--arrival, 1) * .7); }
+.opening .node { transition: none; }
+.opening .identity .node-content { animation: none; opacity: var(--introduction, 0); }
 .node-heading { position: relative; display: block; padding: 12px 0 9px 23px; border: 0; text-align: left; background: none; color: var(--text); cursor: pointer; max-width: 100%; }
 .node-heading::before { content: ''; position: absolute; left: 0; top: 23px; width: 6px; height: 6px; background: #9aa89a; border-radius: 50%; transition: background .3s; }
 .node-heading:hover::before, .node.open > .node-heading::before { background: var(--accent); }

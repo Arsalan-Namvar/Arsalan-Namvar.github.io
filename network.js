@@ -92,6 +92,26 @@
   let frame = null, last = 0, time = 0, autoCamera = true, suppressed = false;
   const pointers = new Map();
   let gesture = null;
+  let opening = !reduced.matches && (!location.hash || location.hash === '#me');
+  let openingStart = null;
+  let openingElapsed = 0;
+  const arrival = (delay, duration) => {
+    if (!opening) return 1;
+    const t = Math.max(0, Math.min(1, (openingElapsed - delay) / duration));
+    return t * t * (3 - 2 * t);
+  };
+  function finishOpening() {
+    if (!opening) return;
+    opening = false;
+    surface.classList.remove('opening');
+    surface.style.removeProperty('--introduction');
+    for (const node of nodes) node.element.style.removeProperty('--arrival');
+    wake();
+  }
+  document.addEventListener('pointerdown', finishOpening, { capture: true });
+  document.addEventListener('keydown', finishOpening, { capture: true });
+  document.addEventListener('wheel', finishOpening, { capture: true, passive: true });
+  document.addEventListener('focusin', finishOpening);
   const depthPointer = { x: 0, y: 0, tx: 0, ty: 0 };
   const depthLayers = [.28, .55].map((depth, layer) => {
     const points = Array.from({ length: 60 }, (_, i) => ({
@@ -339,6 +359,7 @@
   window.addEventListener('pointerup', endPointer);
   window.addEventListener('pointercancel', endPointer);
   function updateMotion() {
+    if (paused || reduced.matches) finishOpening();
     if (paused || reduced.matches) depthPointer.tx = depthPointer.ty = 0;
     motion.disabled = reduced.matches;
     motion.textContent = reduced.matches ? 'Still' : paused ? 'Play' : 'Pause';
@@ -398,6 +419,18 @@
     return moving;
   }
   function render(now) {
+    if (opening) {
+      if (openingStart === null) openingStart = now;
+      openingElapsed = now - openingStart;
+      if (openingElapsed >= 1900) finishOpening();
+      else {
+        surface.style.setProperty('--introduction', arrival(200, 650));
+        for (const [index, node] of nodes.entries()) {
+          const delay = node.id === 'me' ? 0 : node.kind.includes('branch') ? 350 + index * 55 : 1000 + index * 15;
+          node.element.style.setProperty('--arrival', node.id === 'me' ? 1 : arrival(delay, 450));
+        }
+      }
+    }
     const pointerEase = reduced.matches ? 1 : .1;
     depthPointer.x += (depthPointer.tx - depthPointer.x) * pointerEase;
     depthPointer.y += (depthPointer.ty - depthPointer.y) * pointerEase;
@@ -436,6 +469,7 @@
       ctx.save();
       ctx.translate(width / 2 + camera.x * s * layer.depth + depthPointer.x * (1 - layer.depth), height / 2 + camera.y * s * layer.depth + depthPointer.y * (1 - layer.depth));
       ctx.scale(scale, scale);
+      ctx.globalAlpha = arrival(600, 1100);
       ctx.strokeStyle = layer.depth < .5 ? '#82958213' : '#82958220';
       ctx.lineWidth = .65 / scale;
       ctx.beginPath();
@@ -457,9 +491,15 @@
       ctx.strokeStyle = connected ? '#c1a188aa' : '#71827244';
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
-      ctx.bezierCurveTo(a.x + dx * .45 - dy * .08, a.y + dy * .25, b.x - dx * .4 - dy * .08, b.y - dy * .2, b.x, b.y);
+      const progress = arrival(a.id === 'me' ? 100 + index * 65 : 850 + index * 12, 650);
+      const u = 1 - progress;
+      const c1x = a.x + dx * .45 - dy * .08, c1y = a.y + dy * .25;
+      const c2x = b.x - dx * .4 - dy * .08, c2y = b.y - dy * .2;
+      const endX = u * u * u * a.x + 3 * u * u * progress * c1x + 3 * u * progress * progress * c2x + progress * progress * progress * b.x;
+      const endY = u * u * u * a.y + 3 * u * u * progress * c1y + 3 * u * progress * progress * c2y + progress * progress * progress * b.y;
+      ctx.bezierCurveTo(a.x + (c1x - a.x) * progress, a.y + (c1y - a.y) * progress, u * u * a.x + 2 * u * progress * c1x + progress * progress * c2x, u * u * a.y + 2 * u * progress * c1y + progress * progress * c2y, endX, endY);
       ctx.stroke();
-      if (!paused && !reduced.matches && connected) {
+      if (!opening && !paused && !reduced.matches && connected) {
         const t = (time * .07 + index * .17) % 1, u = 1 - t;
         const x = u * u * u * a.x + 3 * u * u * t * (a.x + dx * .45 - dy * .08) + 3 * u * t * t * (b.x - dx * .4 - dy * .08) + t * t * t * b.x;
         const y = u * u * u * a.y + 3 * u * u * t * (a.y + dy * .25) + 3 * u * t * t * (b.y - dy * .2) + t * t * t * b.y;
@@ -470,7 +510,7 @@
     ctx.restore();
     ctx.restore();
     const depthMoving = Math.abs(depthPointer.tx - depthPointer.x) + Math.abs(depthPointer.ty - depthPointer.y) > .05;
-    if ((!paused && !reduced.matches) || moving || cameraMoving || depthMoving || gesture) wake();
+    if (opening || (!paused && !reduced.matches) || moving || cameraMoving || depthMoving || gesture) wake();
   }
   function wake() {
     if (frame === null && !document.hidden) frame = requestAnimationFrame(render);
@@ -478,5 +518,10 @@
   openNode(byId.get(location.hash.slice(1)) || active);
   resize();
   camera.x = camera.tx; camera.y = camera.ty; camera.scale = camera.ts;
+  if (opening) {
+    surface.classList.add('opening');
+    surface.style.setProperty('--introduction', 0);
+    for (const node of nodes) node.element.style.setProperty('--arrival', node.id === 'me' ? 1 : 0);
+  }
   updateMotion();
 })();
