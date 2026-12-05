@@ -146,16 +146,42 @@
   const contact = document.getElementById('contact');
   const locationTrail = document.getElementById('location');
   const chapters = ['engineering', 'physics', 'software', 'stories'];
-  const parents = new Map();
-  for (const [chapter, child] of links) {
-    if (chapters.includes(chapter) && !chapters.includes(child) && !parents.has(child)) parents.set(child, chapter);
+  const entries = new Map(chapters.map(chapter => [chapter, []]));
+  const memberships = new Map();
+  for (const [a, b] of links) {
+    const chapter = entries.has(a) ? a : entries.has(b) ? b : null;
+    const child = chapter === a ? b : a;
+    if (!chapter || child === 'me' || entries.has(child)) continue;
+    entries.get(chapter).push(child);
+    if (!memberships.has(child)) memberships.set(child, []);
+    memberships.get(child).push(chapter);
   }
   const visited = new Set();
   let continuation = null;
+  let currentBranch = null;
+  function branchPending(chapter) {
+    return !visited.has(chapter) || entries.get(chapter).some(id => !visited.has(id));
+  }
+  function nextConnection() {
+    if (active.id === 'me') return chapters.find(branchPending) || null;
+    const remaining = entries.get(currentBranch).find(id => !visited.has(id));
+    if (entries.has(active.id)) {
+      if (remaining) return remaining;
+      // Revisit a shared entry only after this branch has been explored.
+      const bridge = entries.get(currentBranch).find(id =>
+        memberships.get(id).some(chapter => chapter !== currentBranch && branchPending(chapter))
+      );
+      return bridge || (chapters.some(branchPending) ? 'me' : null);
+    }
+    if (remaining || !visited.has(currentBranch)) return currentBranch;
+    const transition = memberships.get(active.id).find(chapter => chapter !== currentBranch && branchPending(chapter));
+    if (transition) return transition;
+    return chapters.some(branchPending) ? currentBranch : null;
+  }
   function updateLocation() {
     const path = [byId.get('me')];
     if (active.id !== 'me') {
-      const parent = parents.get(active.id);
+      const parent = entries.has(active.id) ? null : currentBranch;
       if (parent) path.push(byId.get(parent));
       path.push(active);
     }
@@ -221,8 +247,7 @@
   }
   function mark() {
     const open = active.element.classList.contains('open');
-    const connected = neighbours(active);
-    continuation = open ? connected.find(node => !visited.has(node.id) && node.id !== parents.get(active.id)) || null : null;
+    continuation = open ? byId.get(nextConnection()) || null : null;
     const related = new Set(neighbours(hover || active));
     world.classList.toggle('has-focus', active.element.classList.contains('open'));
     for (const node of nodes) {
@@ -233,7 +258,7 @@
       link.classList.toggle('continuation', link.hash === `#${continuation?.id}`);
     }
     for (const link of document.querySelectorAll('.navigation nav a')) {
-      if (link.hash === `#${parents.get(active.id) || active.id}` && active.element.classList.contains('open')) link.setAttribute('aria-current', 'location');
+      if (link.hash === `#${currentBranch || active.id}` && active.element.classList.contains('open')) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
   }
@@ -245,8 +270,11 @@
     camera.ty = -node.y;
     autoCamera = true;
   }
-  function openNode(node, moveFocus = false) {
+  function openNode(node, moveFocus = false, branch = currentBranch) {
     active = node;
+    const memberOf = memberships.get(node.id);
+    currentBranch = entries.has(node.id) ? node.id : memberOf?.includes(branch) ? branch : memberOf?.[0] || null;
+    history.replaceState({ ...history.state, explorationBranch: currentBranch }, '');
     hover = null;
     visited.add(node.id);
     for (const other of nodes) {
@@ -371,7 +399,7 @@
     if (location.hash === '#contact') showContact();
     else {
       if (contact.open) contact.close();
-      openNode(byId.get(location.hash.slice(1)) || byId.get('me'));
+      openNode(byId.get(location.hash.slice(1)) || byId.get('me'), false, history.state?.explorationBranch);
     }
   }
   document.addEventListener('click', event => {
