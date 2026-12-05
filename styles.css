@@ -22,12 +22,10 @@ nav a[aria-current] { color: var(--text); }
 #network::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 38%, #090c0b66 100%); }
 #world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
 .node { position: absolute; top: 0; left: 0; width: max-content; max-width: 430px; cursor: default; isolation: isolate; transition: opacity .45s; }
-.node::before { content: ''; position: absolute; inset: -18px -24px; z-index: -1; background: radial-gradient(ellipse at center, var(--bg) 60%, transparent 76%); pointer-events: none; }
-.node.open::after { content: ''; position: absolute; inset: -18px -24px; pointer-events: none; background: linear-gradient(var(--accent), var(--accent)) left top / 18px 1px no-repeat, linear-gradient(var(--accent), var(--accent)) left top / 1px 18px no-repeat, linear-gradient(var(--accent), var(--accent)) right bottom / 18px 1px no-repeat, linear-gradient(var(--accent), var(--accent)) right bottom / 1px 18px no-repeat; opacity: .4; }
 #world.has-focus .node:not(.open):not(.related):not(:focus-within):not(:hover) { opacity: .7; }
 .node-heading { position: relative; display: block; padding: 12px 0 9px 23px; border: 0; text-align: left; background: none; color: var(--text); cursor: pointer; max-width: 100%; }
-.node-heading::before { content: ''; position: absolute; left: 0; top: 23px; width: 6px; height: 6px; background: #9aa89a; border-radius: 50%; box-shadow: 0 0 0 5px #9aa89a0b; transition: background .3s, box-shadow .3s; }
-.node-heading:hover::before, .node.open > .node-heading::before { background: var(--accent); box-shadow: 0 0 0 7px #d7a58d12, 0 0 22px #d7a58d60; }
+.node-heading::before { content: ''; position: absolute; left: 0; top: 23px; width: 6px; height: 6px; background: #9aa89a; border-radius: 50%; transition: background .3s; }
+.node-heading:hover::before, .node.open > .node-heading::before { background: var(--accent); }
 .node-title { display: block; font-size: 22px; font-weight: 400; line-height: 1.2; letter-spacing: -.5px; }
 .node-subtitle { display: block; margin-top: 9px; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 275px; }
 .node.branch .node-title { font-size: 40px; letter-spacing: -1.7px; }
@@ -43,7 +41,6 @@ nav a[aria-current] { color: var(--text); }
 .node.open { width: 430px; z-index: 2; }
 .node.open .node-content { display: block; animation: appear .35s ease both; }
 .node.open > .node-heading .node-title { color: var(--accent); }
-.node.open .node-title { text-shadow: 0 3px 22px #0008; }
 .node.identity > .node-heading .node-title { color: var(--text); }
 .node-content p { margin: 0 0 17px; color: #b6bdb5; }
 .node-content p:last-of-type { margin-bottom: 20px; }

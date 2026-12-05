@@ -416,6 +416,21 @@
     world.style.transform = `translate(${width / 2 + camera.x * s}px, ${height / 2 + camera.y * s}px) scale(${s})`;
     for (const node of nodes) node.element.style.transform = `translate(${node.x - node.width / 2}px, ${node.y - node.height / 2}px)`;
     ctx.clearRect(0, 0, width, height);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, width, height);
+    for (const node of nodes) {
+      const left = width / 2 + (camera.x + node.x - node.width / 2 - 10) * s;
+      const top = height / 2 + (camera.y + node.y - node.height / 2 - 8) * s;
+      const right = left + (node.width + 20) * s;
+      const bottom = top + (node.height + 16) * s;
+      ctx.moveTo(left, top);
+      ctx.lineTo(left, bottom);
+      ctx.lineTo(right, bottom);
+      ctx.lineTo(right, top);
+      ctx.closePath();
+    }
+    ctx.clip();
     for (const layer of depthLayers) {
       const scale = 1 + (s - 1) * layer.depth;
       ctx.save();
@@ -452,6 +467,7 @@
         ctx.beginPath(); ctx.arc(x, y, 1.8 / s, 0, Math.PI * 2); ctx.fill();
       }
     }
+    ctx.restore();
     ctx.restore();
     const depthMoving = Math.abs(depthPointer.tx - depthPointer.x) + Math.abs(depthPointer.ty - depthPointer.y) > .05;
     if ((!paused && !reduced.matches) || moving || cameraMoving || depthMoving || gesture) wake();
