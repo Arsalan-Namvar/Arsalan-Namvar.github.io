@@ -147,11 +147,6 @@
     id, title, subtitle, x, y, homeX: x, homeY: y, vx: 0, vy: 0, kind, paragraphs, external, width: 0, height: 0
   }));
   const byId = new Map(nodes.map(node => [node.id, node]));
-  for (const node of nodes) {
-    const parent = links.find(([from, to]) => to === node.id && byId.get(from).kind.includes('branch'));
-    node.branch = node.kind.includes('branch') ? node.id : parent ? parent[0] : 'me';
-    node.phase = parent ? links.filter(([from]) => from === parent[0]).findIndex(([, to]) => to === node.id) + 1 : 0;
-  }
   const edges = links.map(([a, b]) => ({ a: byId.get(a), b: byId.get(b), length: Math.hypot(byId.get(a).x - byId.get(b).x, byId.get(a).y - byId.get(b).y) }));
   const camera = { x: 0, y: 0, scale: 1, tx: 0, ty: 0, ts: 1 };
   let width = innerWidth, height = innerHeight;
@@ -430,9 +425,6 @@
   function updateMotion() {
     if (paused || reduced.matches) finishOpening();
     if (paused || reduced.matches) depthPointer.tx = depthPointer.ty = 0;
-    if (paused || reduced.matches) {
-      for (const node of nodes) node.vx = node.vy = 0;
-    }
     motion.disabled = reduced.matches;
     motion.textContent = reduced.matches ? 'Still' : paused ? 'Play' : 'Pause';
     motion.setAttribute('aria-pressed', String(paused));
@@ -458,39 +450,12 @@
 
   function physics(dt) {
     let moving = false;
-    if (paused || reduced.matches) return false;
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
       if (gesture?.node === a) continue;
-      let offsetX = 0, offsetY = 0;
-      const phase = a.phase;
-      switch (a.branch) {
-        case 'engineering': {
-          const beat = time * .65 - phase * .55;
-          offsetX = Math.tanh(Math.sin(beat) * 4) * 16;
-          offsetY = Math.sin(beat * .5) * 3;
-          break;
-        }
-        case 'physics':
-          offsetX = Math.sin(time * .38) * (phase % 2 ? -14 : 14);
-          offsetY = Math.cos(time * .38) * (phase % 2 ? 8 : -8);
-          break;
-        case 'stories':
-          offsetX = Math.sin(time * .31 + phase * 1.7) * 20 + Math.sin(time * .73 + phase) * 5;
-          offsetY = Math.cos(time * .23 + phase * 1.1) * 16;
-          break;
-        case 'software': {
-          const beat = time * .42 - phase * .3;
-          offsetX = Math.tanh(Math.sin(beat) * 7) * 9;
-          offsetY = Math.tanh(Math.cos(beat) * 7) * 6;
-          break;
-        }
-        case 'contact':
-          offsetY = Math.sin(time * .3) * 5;
-          break;
-      }
-      let fx = (a.homeX + offsetX - a.x) * .0014;
-      let fy = (a.homeY + offsetY - a.y) * .0014;
+      const drift = paused || reduced.matches ? 0 : 13;
+      let fx = (a.homeX + Math.sin(time * .24 + i * 1.8) * drift - a.x) * .0014;
+      let fy = (a.homeY + Math.cos(time * .2 + i * 1.4) * drift - a.y) * .0014;
       for (const edge of edges) {
         const b = edge.a === a ? edge.b : edge.b === a ? edge.a : null;
         if (!b) continue;
@@ -536,7 +501,7 @@
     frame = null;
     const dt = last ? Math.min((now - last) / 16.667, 2) : 1;
     last = now;
-    if (!paused && !reduced.matches) time += dt / 60;
+    time += dt / 60;
     const moving = physics(dt);
     if (autoCamera && !gesture) { camera.tx = -cameraNode.x; camera.ty = -cameraNode.y; }
     const ease = reduced.matches ? 1 : 1 - Math.pow(.83, dt);
@@ -599,28 +564,9 @@
       ctx.bezierCurveTo(a.x + (c1x - a.x) * progress, a.y + (c1y - a.y) * progress, u * u * a.x + 2 * u * progress * c1x + progress * progress * c2x, u * u * a.y + 2 * u * progress * c1y + progress * progress * c2y, endX, endY);
       ctx.stroke();
       if (!opening && !paused && !reduced.matches && connected) {
-        const destination = a.id === 'me' ? b : a.branch === b.branch ? b : a;
-        let t;
-        switch (destination.branch) {
-          case 'engineering':
-            t = ((time % 9) - destination.phase * .85) / 2.8;
-            break;
-          case 'physics':
-            t = .5 - .5 * Math.cos(time * .85 + destination.phase * .5);
-            break;
-          case 'stories':
-            t = (time * .07 + Math.sin(time * .4 + index) * .045 + index * .17) % 1;
-            break;
-          case 'software':
-            t = ((time + destination.phase * .5) % 6) / 2;
-            break;
-          default:
-            t = (time * .07 + index * .17) % 1;
-        }
-        if (t < 0 || t > 1) continue;
-        const u = 1 - t;
-        const x = u * u * u * a.x + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * b.x;
-        const y = u * u * u * a.y + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * b.y;
+        const t = (time * .07 + index * .17) % 1, u = 1 - t;
+        const x = u * u * u * a.x + 3 * u * u * t * (a.x + dx * .45 - dy * .08) + 3 * u * t * t * (b.x - dx * .4 - dy * .08) + t * t * t * b.x;
+        const y = u * u * u * a.y + 3 * u * u * t * (a.y + dy * .25) + 3 * u * t * t * (b.y - dy * .2) + t * t * t * b.y;
         ctx.fillStyle = '#d7b79c';
         ctx.beginPath(); ctx.arc(x, y, 1.8 / s, 0, Math.PI * 2); ctx.fill();
       }
