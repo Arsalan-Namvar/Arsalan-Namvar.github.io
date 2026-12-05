@@ -80,7 +80,6 @@
     ['stories', 'gomaan'], ['physics', 'weighted'], ['music', 'stories'], ['social', 'stories']
   ];
   const artwork = {
-    me: ['M5 18 10 5l9 10M5 18l14-3M12 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM7 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm14-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z', null],
     engineering: ['M3 12h5m8 0h5M12 3v5m0 8v5M8 8h8v8H8Zm2 4 2 2 3-4', 'M12 55h55m22 0 42-32h55m-97 32 42 32h55m22-64 39 32h56m-95 32 39-32M67 44h22v22H67ZM186 12h22v22h-22Zm0 64h22v22h-22Zm83-27 6 6-6 6M74 55l4 4 6-9', 'An execution path branches into parallel tasks and returns through a review gate'],
     physics: ['M3 16c3 5 17-3 18-8S6 6 3 12s11 11 17 4S9 3 5 6M13.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z', 'M18 76l25-53 40 14 29 47-55 10-39-18 65-39-26 57-14-71 69 61M203 24l42-9 49 30-10 48-61-9-20-60 81 69-39-78-22 69 71-39M133 48h45m-45 12h45', 'Two systems at different scales connected by a common network structure'],
     stories: ['M12 6C8 3 4 4 2 5v15c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-1-7-2-10 1Zm0 0v14M5 8l4 1m6 0 4-1', 'M160 24c-32-17-69-16-103-5v76c34-11 71-12 103 5 32-17 69-16 103-5V19c-34-11-71-12-103 5Zm0 0v76M75 41c28-12 48 28 70 13m28 11c21-36 45-5 72-29M38 40 16 22m22 54L9 88m271-42 26-21m-25 55 27 16m-211-63 4-8 4 8m111 38 4-8 4 8', 'An open atlas with routes extending beyond its pages'],
@@ -279,11 +278,25 @@
     const subtitle = document.createElement('span');
     subtitle.className = 'node-subtitle';
     subtitle.textContent = node.subtitle;
-    button.append(nodeDrawing(artwork[node.id][0], 'node-icon'), title, subtitle);
+    if (node.id === 'me') {
+      const portrait = document.createElement('picture');
+      portrait.className = 'identity-portrait';
+      const vector = document.createElement('source');
+      vector.type = 'image/svg+xml';
+      vector.srcset = 'assets/portrait-line-art.svg';
+      const image = document.createElement('img');
+      image.src = 'assets/portrait.png';
+      image.alt = 'Line-art portrait of Arsalan Namvar';
+      image.width = 1254;
+      image.height = 1254;
+      image.draggable = false;
+      portrait.append(vector, image);
+      button.append(portrait, title, subtitle);
+    } else button.append(nodeDrawing(artwork[node.id][0], 'node-icon'), title, subtitle);
     const content = document.createElement('div');
     content.id = `${node.id}-content`;
     content.className = 'node-content';
-    if (artwork[node.id][1]) content.append(nodeDrawing(artwork[node.id][1], 'node-illustration', artwork[node.id][2], illustrationAccents[node.id]));
+    if (artwork[node.id]?.[1]) content.append(nodeDrawing(artwork[node.id][1], 'node-illustration', artwork[node.id][2], illustrationAccents[node.id]));
     for (const text of node.paragraphs) {
       const p = document.createElement('p');
       p.textContent = text;
