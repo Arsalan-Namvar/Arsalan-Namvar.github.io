@@ -92,6 +92,20 @@
   let frame = null, last = 0, time = 0, autoCamera = true, suppressed = false;
   const pointers = new Map();
   let gesture = null;
+  const depthPointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  const depthLayers = [.28, .55].map((depth, layer) => {
+    const points = Array.from({ length: 60 }, (_, i) => ({
+      x: (i % 10 - 4.5) * 410 + Math.sin(i * 127.1 + layer * 31) * 150,
+      y: (Math.floor(i / 10) - 2.5) * 410 + Math.cos(i * 79.7 + layer * 17) * 150
+    }));
+    const segments = [];
+    for (let i = 0; i < points.length; i++) {
+      for (let j = i + 1; j < points.length; j++) {
+        if (Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y) < 510) segments.push([points[i], points[j]]);
+      }
+    }
+    return { depth, points, segments };
+  });
 
   function neighbours(node) {
     return edges.filter(e => e.a === node || e.b === node).map(e => e.a === node ? e.b : e.a);
@@ -102,6 +116,7 @@
   }
   function mark() {
     const related = new Set(neighbours(hover || active));
+    world.classList.toggle('has-focus', active.element.classList.contains('open'));
     for (const node of nodes) node.element.classList.toggle('related', related.has(node));
     for (const link of document.querySelectorAll('nav a')) {
       if (link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
@@ -225,6 +240,7 @@
       node.button.setAttribute('aria-expanded', 'false');
       measure(node);
     }
+    mark();
     const left = Math.min(...nodes.map(n => n.x - n.width / 2)) - 80;
     const right = Math.max(...nodes.map(n => n.x + n.width / 2)) + 80;
     const top = Math.min(...nodes.map(n => n.y - n.height / 2)) - 60;
@@ -275,6 +291,11 @@
     suppressed = false;
   });
   surface.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && !paused && !reduced.matches) {
+      depthPointer.tx = (event.clientX / width - .5) * 24;
+      depthPointer.ty = (event.clientY / height - .5) * 24;
+      wake();
+    }
     if (!pointers.has(event.pointerId) || !gesture) return;
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (gesture.type === 'pinch') {
@@ -304,6 +325,7 @@
     surface.classList.add('dragging');
     wake();
   });
+  surface.addEventListener('pointerleave', () => { depthPointer.tx = 0; depthPointer.ty = 0; wake(); });
   function endPointer(event) {
     pointers.delete(event.pointerId);
     if (gesture?.node) gesture.node.element.classList.remove('moving');
@@ -317,6 +339,7 @@
   window.addEventListener('pointerup', endPointer);
   window.addEventListener('pointercancel', endPointer);
   function updateMotion() {
+    if (paused || reduced.matches) depthPointer.tx = depthPointer.ty = 0;
     motion.disabled = reduced.matches;
     motion.textContent = reduced.matches ? 'Still' : paused ? 'Play' : 'Pause';
     motion.setAttribute('aria-pressed', String(paused));
@@ -375,6 +398,9 @@
     return moving;
   }
   function render(now) {
+    const pointerEase = reduced.matches ? 1 : .1;
+    depthPointer.x += (depthPointer.tx - depthPointer.x) * pointerEase;
+    depthPointer.y += (depthPointer.ty - depthPointer.y) * pointerEase;
     frame = null;
     const dt = last ? Math.min((now - last) / 16.667, 2) : 1;
     last = now;
@@ -390,6 +416,20 @@
     world.style.transform = `translate(${width / 2 + camera.x * s}px, ${height / 2 + camera.y * s}px) scale(${s})`;
     for (const node of nodes) node.element.style.transform = `translate(${node.x - node.width / 2}px, ${node.y - node.height / 2}px)`;
     ctx.clearRect(0, 0, width, height);
+    for (const layer of depthLayers) {
+      const scale = 1 + (s - 1) * layer.depth;
+      ctx.save();
+      ctx.translate(width / 2 + camera.x * s * layer.depth + depthPointer.x * (1 - layer.depth), height / 2 + camera.y * s * layer.depth + depthPointer.y * (1 - layer.depth));
+      ctx.scale(scale, scale);
+      ctx.strokeStyle = layer.depth < .5 ? '#82958213' : '#82958220';
+      ctx.lineWidth = .65 / scale;
+      ctx.beginPath();
+      for (const [a, b] of layer.segments) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
+      ctx.stroke();
+      ctx.fillStyle = layer.depth < .5 ? '#a0b29c30' : '#a0b29c45';
+      for (const point of layer.points) { ctx.beginPath(); ctx.arc(point.x, point.y, 1.3 / scale, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    }
     ctx.save();
     ctx.translate(width / 2 + camera.x * s, height / 2 + camera.y * s);
     ctx.scale(s, s);
@@ -398,8 +438,8 @@
       const { a, b } = edge;
       const dx = b.x - a.x, dy = b.y - a.y;
       const connected = a === highlighted || b === highlighted;
-      ctx.lineWidth = (connected ? 1.1 : .65) / s;
-      ctx.strokeStyle = connected ? '#b7987b88' : '#71827255';
+      ctx.lineWidth = (connected ? 1.2 : .65) / s;
+      ctx.strokeStyle = connected ? '#c1a188aa' : '#71827244';
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.bezierCurveTo(a.x + dx * .45 - dy * .08, a.y + dy * .25, b.x - dx * .4 - dy * .08, b.y - dy * .2, b.x, b.y);
@@ -413,7 +453,8 @@
       }
     }
     ctx.restore();
-    if ((!paused && !reduced.matches) || moving || cameraMoving || gesture) wake();
+    const depthMoving = Math.abs(depthPointer.tx - depthPointer.x) + Math.abs(depthPointer.ty - depthPointer.y) > .05;
+    if ((!paused && !reduced.matches) || moving || cameraMoving || depthMoving || gesture) wake();
   }
   function wake() {
     if (frame === null && !document.hidden) frame = requestAnimationFrame(render);
