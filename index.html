@@ -3,77 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#121b18">
-  <meta name="description" content="Arsalan Namvar — AI engineer, software developer, and storyteller. Selected work in agentic AI, creative tools, Linux systems, and worldbuilding.">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Arsalan Namvar. AI engineer in Tehran, with a background in complex-systems physics. Agent runtimes, network research, Linux tools, and Aternalex.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Arsalan Namvar — Systems & Stories">
-  <meta property="og:description" content="AI engineering, thoughtful software, and imagined worlds. Explore selected work by Arsalan Namvar.">
+  <meta property="og:title" content="Arsalan Namvar — AI engineer">
+  <meta property="og:description" content="Reliable agent systems. A physics background. A world in the making. Selected work, research, and personal projects.">
   <meta property="og:url" content="https://arsalan-namvar.github.io/">
   <link rel="canonical" href="https://arsalan-namvar.github.io/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=dark-1">
-  <title>Arsalan Namvar — Systems & Stories</title>
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=editorial-1">
+  <title>Arsalan Namvar — AI engineer</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="identity" href="#home" aria-label="Arsalan Namvar home"><span class="monogram" aria-hidden="true">an<span>·</span></span><span>Arsalan Namvar</span></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></nav>
+  <header class="header shell" id="top">
+    <a class="wordmark" href="#top" aria-label="Arsalan Namvar home">AN<span aria-hidden="true">/</span></a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#research">Research</a><a href="#personal">Off the clock</a><a href="#contact">Contact</a></nav>
+    <a class="cv-link" href="Arsalan_Namvar_CV_2026.pdf">CV <span aria-hidden="true">↗</span></a>
   </header>
-  <main id="main">
-    <section class="hero wrap" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="small-cross" aria-hidden="true">+</span> AI engineer &amp; software developer</p>
-        <h1 id="hero-title">Between systems<br>and <em>stories.</em></h1>
-        <p class="hero-intro">I build software for complex ideas.<br>From AI workflows to everyday tools, my work lives at the intersection of engineering and imagination.</p>
-        <div class="hero-actions"><a class="button" href="#work">Explore my work <span aria-hidden="true">↘</span></a><a class="text-link" href="mailto:arsalan.na.bs@gmail.com">Get in touch <span aria-hidden="true">↗</span></a></div>
+  <main id="main" class="shell">
+    <section class="intro" aria-labelledby="name">
+      <div class="intro-heading"><p class="label">AI engineer <span class="separator">/</span> Tehran, Iran</p><h1 id="name">ARSALAN<br><span>NAMVAR<span class="name-period">.</span></span></h1></div>
+      <div class="intro-copy"><p class="intro-lead">I work on what happens<br>after an agent starts running.</p><p>The stream breaks. A provider times out. Someone needs to approve the next step. I build the orchestration and backend systems that handle those parts.</p><p>Currently an AI engineer at <strong>Rastaar</strong>. Before that, I studied the physics of complex systems at the University of Padua.</p><a class="inline-link" href="mailto:arsalan.na.bs@gmail.com">arsalan.na.bs@gmail.com <span aria-hidden="true">↗</span></a></div>
+      <div class="intro-footer"><p>Python &amp; agent systems <span aria-hidden="true">/</span> Networks &amp; physics <span aria-hidden="true">/</span> Tabletop worlds</p><a href="#work">Selected work <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="chapter" id="work" aria-labelledby="work-title">
+      <div class="chapter-heading"><p class="label">01 / Engineering</p><h2 id="work-title">The work.</h2><p class="chapter-aside">AI Engineer, Rastaar<br><span>February 2026 — present</span></p></div>
+      <div class="section-intro"><p>My focus is agent execution: streaming, durable state, human review, and the limits that keep a run under control.</p><p class="small-note">Company and private projects are described here without source links. Expand a project for the details.</p></div>
+      <div class="project-list">
+        <details class="project" open><summary><span class="project-number">01</span><span class="project-heading"><span class="project-name">Gomaan Engine</span><span class="project-brief">The runtime behind an AI screenplay workspace.</span></span><span class="project-kind">Rastaar / Agent runtime</span><span class="expand" aria-hidden="true"></span></summary><div class="project-content"><div class="project-description"><p class="role">Lead contributor &amp; maintainer</p><p>I build and maintain the FastAPI execution service behind Gomaan’s LangGraph / DeepAgents screenplay workflow. Specialist agents work through a shared execution graph, with human-review gates and results streamed to the product.</p><p>The less visible work matters here: cancellation-safe streams, transactional model turns, durable execution identity, cost accounting, structured outputs, and provider error handling.</p></div><dl class="project-facts"><div><dt>Responsibilities</dt><dd>Orchestration, persistence, streaming contracts, runtime safeguards</dd></div><div><dt>Tools</dt><dd>Python · FastAPI · LangGraph · DeepAgents · PostgreSQL · SSE</dd></div></dl></div></details>
+        <details class="project"><summary><span class="project-number">02</span><span class="project-heading"><span class="project-name">Decomaan</span><span class="project-brief">Director approvals meet concurrent generation.</span></span><span class="project-kind">Rastaar / Film pre-production</span><span class="expand" aria-hidden="true"></span></summary><div class="project-content"><div class="project-description"><p class="role">Backend &amp; agent-runtime foundation</p><p>I designed the backend foundation for AI-assisted film pre-production: resumable agent runs, signed approval gates, budget controls, and concurrent asset generation.</p><p>Director review is part of the execution model, not an afterthought. The runtime work includes idempotent retries, durable artifacts, Redis leases, circuit breakers, trajectory logging, and generation-provider failover.</p></div><dl class="project-facts"><div><dt>Focus</dt><dd>Human-in-the-loop execution and resilient asset generation</dd></div><div><dt>Tools</dt><dd>FastAPI · LangChain · LangGraph · Redis · MinIO</dd></div></dl></div></details>
+        <details class="project"><summary><span class="project-number">03</span><span class="project-heading"><span class="project-name">Music Prompt Enhancer</span><span class="project-brief">Rough musical ideas into prompts and lyrics.</span></span><span class="project-kind">Private / Async assistant</span><span class="expand" aria-hidden="true"></span></summary><div class="project-content"><div class="project-description"><p class="role">Assistant development</p><p>I developed an asynchronous assistant for shaping musical ideas into production-ready prompts and lyrics, accessible through Telegram.</p><p>The backend keeps conversations isolated and handles durable checkpoints, concurrent requests, retries, and timeouts, with automated tests around those boundaries.</p></div><dl class="project-facts"><div><dt>Focus</dt><dd>Conversation isolation and reliable asynchronous execution</dd></div><div><dt>Tools</dt><dd>LangChain · LangGraph · Telegram · PostgreSQL · Docker</dd></div></dl></div></details>
+        <details class="project"><summary><span class="project-number">04</span><span class="project-heading"><span class="project-name">Mavara</span><span class="project-brief">Structured card draws, agent-generated interpretation.</span></span><span class="project-kind">Private / AI application</span><span class="expand" aria-hidden="true"></span></summary><div class="project-content"><div class="project-description"><p class="role">Project overview</p><p>An AI-assisted tarot project with structured draws and narrative workflows. The backend separates card selection, execution, and committed reading results.</p><p>A companion developer console inspects agent requests, run status, and structured responses without exposing backend credentials to the browser.</p></div><dl class="project-facts"><div><dt>Focus</dt><dd>Structured workflows and agent-execution inspection</dd></div><div><dt>Tools</dt><dd>Python · LangGraph · Aegra · Next.js</dd></div></dl></div></details>
       </div>
-      <figure class="system-figure">
-        <svg viewBox="0 0 480 440" role="img" aria-labelledby="system-title system-desc">
-          <title id="system-title">An interconnected practice</title>
-          <desc id="system-desc">A constellation connecting intelligence, systems, and narrative around a shared core.</desc>
-          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="currentColor" opacity=".25"/></pattern></defs>
-          <rect x="12" y="12" width="456" height="416" fill="url(#grid)"/>
-          <g class="diagram-guides" fill="none"><circle cx="240" cy="215" r="153"/><circle cx="240" cy="215" r="103" stroke-dasharray="3 7"/><path d="M22 215H458M240 20V410"/><path d="M132 107L348 323M132 323L348 107" stroke-dasharray="2 6"/></g>
-          <g class="diagram-connections" fill="none"><path d="M240 215L240 62M240 215L107 291M240 215L373 291M240 62L373 291L107 291Z"/><path d="M240 62Q85 80 107 291M373 291Q392 81 240 62M107 291Q240 408 373 291" opacity=".45"/></g>
-          <g class="diagram-satellites"><circle cx="240" cy="62" r="6"/><circle cx="107" cy="291" r="6"/><circle cx="373" cy="291" r="6"/><circle cx="348" cy="107" r="3"/><circle cx="240" cy="368" r="3"/><circle cx="87" cy="215" r="3"/></g>
-          <circle class="diagram-core-ring" cx="240" cy="215" r="45"/><circle class="diagram-core" cx="240" cy="215" r="33"/>
-          <path d="M226 224L240 201L254 224M232 216H248" class="diagram-mark" fill="none"/>
-          <g class="diagram-labels"><text x="240" y="41" text-anchor="middle">INTELLIGENCE</text><text x="42" y="320">SYSTEMS</text><text x="338" y="320">NARRATIVE</text></g>
-          <g class="diagram-coordinates"><text x="24" y="32">FIG. 01</text><text x="24" y="413">A CONNECTED PRACTICE</text><text x="456" y="413" text-anchor="end">AN / 001</text></g>
-        </svg>
-        <figcaption><span class="status-dot" aria-hidden="true"></span> Different disciplines. Shared curiosity.</figcaption>
-      </figure>
-      <div class="hero-footnote"><span>Intelligence, made useful.</span><span>Complexity, made clear.</span><a href="#stories">Imagination, given form. <span aria-hidden="true">↓</span></a></div>
+      <div class="toolbox"><p class="label">Also in the toolbox</p><p>Pydantic / Redis / Qdrant / Langfuse / OpenRouter / Ollama / Docker / pytest / uv / Ruff / Git</p></div>
     </section>
 
-    <section class="work-section" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">01 / Selected work</p><h2 id="work-title">Ideas into <em>systems.</em></h2></div><p>AI and creative workflows.<br>Tools for the way we work.</p></div>
-        <div class="work-group-heading"><h3>Company &amp; private projects</h3><span>High-level overviews · source code private</span></div>
-        <div class="project-grid private-projects">
-          <article class="project-card"><div class="card-top"><span class="project-index">01</span><span class="project-type">AI × Writing</span></div><div class="project-symbol" aria-hidden="true">{ g }</div><h4>Gomaan</h4><p>AI-assisted screenplay development. A creative workspace for developing stories through agent-driven workflows and human-in-the-loop review.</p><ul class="tags" aria-label="Project areas"><li>Agentic AI</li><li>Screenwriting</li><li>LangGraph</li></ul></article>
-          <article class="project-card"><div class="card-top"><span class="project-index">02</span><span class="project-type">AI × Cinema</span></div><div class="project-symbol frames" aria-hidden="true"><span></span><span></span><span></span></div><h4>Decomaan</h4><p>A pre-production workspace for film directors. Bringing script analysis, creative assets, storyboards, and storyreels into a connected filmmaking workflow.</p><ul class="tags" aria-label="Project areas"><li>Creative tools</li><li>Full stack</li><li>Pre-production</li></ul></article>
-          <article class="project-card"><div class="card-top"><span class="project-index">03</span><span class="project-type">AI × Reflection</span></div><div class="project-symbol orbit" aria-hidden="true"><span>✦</span></div><h4>Mavara</h4><p>Exploring AI-assisted tarot interpretation through structured card draws and narrative workflows, with a developer console for inspecting agent execution.</p><ul class="tags" aria-label="Project areas"><li>Python</li><li>LangGraph</li><li>Developer tools</li></ul></article>
-        </div>
-        <div class="work-group-heading open-source-heading"><h3>Open-source &amp; personal tools</h3><a href="https://github.com/Arsalan-Namvar">GitHub profile <span aria-hidden="true">↗</span></a></div>
-        <div class="open-projects">
-          <article class="open-project"><span class="project-index">04</span><div><h4><a href="https://github.com/Arsalan-Namvar/syncjetty">SyncJetty <span aria-hidden="true">↗</span></a></h4><p>A native Google Drive client for Arch Linux. Streamed filesystem access, offline caching, and keyboard-first controls, built in Rust.</p></div><span class="project-category">Rust / Linux / FUSE</span></article>
-          <article class="open-project"><span class="project-index">05</span><div><h4><a href="https://github.com/Arsalan-Namvar/eclipse">Eclipse <span aria-hidden="true">↗</span></a></h4><p>A personal Linux desktop shaped around calm, direct workflows. Built on Impasto, with Hyprland and Quickshell.</p></div><span class="project-category">Linux / QML / Desktop</span></article>
-          <article class="open-project"><span class="project-index">06</span><div><h4><a href="https://github.com/Arsalan-Namvar/weighted-graph-plugin">Weighted Graph <span aria-hidden="true">↗</span></a></h4><p>An Obsidian plugin that makes the strength of connections visible, using weighted edges and incremental note indexing.</p></div><span class="project-category">TypeScript / Knowledge tools</span></article>
-        </div>
-      </div>
+    <section class="chapter" id="research" aria-labelledby="research-title">
+      <div class="chapter-heading"><p class="label">02 / Before the agents</p><h2 id="research-title">A physics background.</h2></div>
+      <div class="research-feature"><div class="research-context"><span class="label">University of Padua</span><p>M.Sc. Physics of Complex Systems<br>2022–2025 <span aria-hidden="true">/</span> 28/30</p></div><div class="research-description"><h3>What does a cosmic web have in common with a brain?</h3><p>For my comparative network research, I extracted topologies from ΛCDM simulations and brain / cerebellum imagery, then compared shortest paths, diameter, modularity, and spectral entropy.</p><p>Different physical systems; a common language of graphs, structure, and connectivity.</p><span class="research-method">Image analysis · Graph theory · NetworkX</span></div></div>
+      <div class="research-archive"><h3 class="label">Earlier investigations</h3><article><span class="archive-year">2021</span><h4>Deep learning for quantum mechanics</h4><p>A CNN trained on synthetic 2D potential wells to predict electron ground-state energies.</p></article><article><span class="archive-year">2021</span><h4>Stochastic protein configurations</h4><p>Hydrophobic / polar polymer folding with self-avoiding walks and minimum-energy searches.</p></article><article><span class="archive-year">2020</span><h4>Agent-based models of social discourse</h4><p>Polarization and cognitive-bias propagation on random and scale-free networks.</p></article></div>
+      <div class="education-note"><span class="label">Earlier education</span><p>B.Sc. Physics, Shiraz University <span>2017–2021</span><br>M.Sc. Physics, first year at Shiraz University; transferred to Padua <span>2021–2022</span></p></div>
     </section>
 
-    <section class="about-section wrap" id="about" aria-labelledby="about-title">
-      <div><p class="eyebrow">02 / A little context</p><h2 id="about-title">An engineer.<br>A storyteller.<br><em>Always curious.</em></h2></div>
-      <div class="about-copy"><p class="large-copy">I’m Arsalan, an AI engineer and software developer with a storyteller’s curiosity.</p><p>My work spans AI-powered creative workflows, developer tools, and personal computing. I’m interested in the connections between them: how a system is organized, how people move through it, and what it makes possible.</p><p>Outside software, I build imagined worlds. Engineering and storytelling are different practices, but both give me a way to explore how things fit together.</p><div class="practice-list"><span>AI &amp; agent workflows</span><span>Software &amp; systems</span><span>Creative tools &amp; worldbuilding</span></div></div>
+    <section class="chapter" id="personal" aria-labelledby="personal-title">
+      <div class="chapter-heading"><p class="label">03 / Off the clock</p><h2 id="personal-title">Things I keep making.</h2></div>
+      <div class="personal-layout"><article class="aternalex"><div class="world-title"><span class="label">A personal worldbuilding project</span><h3>Aternalex<span aria-hidden="true">*</span></h3></div><div class="world-description"><p>I’ve been a professional Game Master and storyteller since 2019. Running a long campaign means making room for other people’s choices, resolving conflicts, and keeping a shared world coherent.</p><p>Aternalex is my own fantasy setting. Its atlas connects cities, nations, beliefs, and characters; the <i>Opalescent Game</i> is one of its stories.</p><p class="world-footnote">* Not another software project.</p></div></article><div class="personal-tools"><p class="label">Software I want to use myself</p><article><h3><a href="https://github.com/Arsalan-Namvar/syncjetty">SyncJetty <span aria-hidden="true">↗</span></a></h3><p>A native Google Drive client for Arch Linux. Rust, FUSE, streamed files, offline caching, and keyboard-first controls.</p></article><article><h3><a href="https://github.com/Arsalan-Namvar/eclipse">Eclipse <span aria-hidden="true">↗</span></a></h3><p>My personal Linux desktop, built on Impasto with Hyprland and Quickshell. Configured around the way I actually work.</p></article><article><h3><a href="https://github.com/Arsalan-Namvar/weighted-graph-plugin">Weighted Graph <span aria-hidden="true">↗</span></a></h3><p>An Obsidian plugin that gives frequently linked notes stronger visual connections. TypeScript, weighted edges, incremental indexing.</p></article></div></div>
     </section>
 
-    <section class="story-section" id="stories" aria-labelledby="story-title"><div class="wrap story-layout"><div class="story-art" aria-hidden="true"><svg viewBox="0 0 360 300"><g fill="none" stroke="currentColor"><ellipse cx="180" cy="150" rx="105" ry="105"/><ellipse cx="180" cy="150" rx="74" ry="105" transform="rotate(35 180 150)"/><ellipse cx="180" cy="150" rx="74" ry="105" transform="rotate(-35 180 150)"/><path d="M30 150H330M180 20V280M100 217L180 63L260 217Z"/><circle cx="180" cy="150" r="37"/><circle cx="180" cy="150" r="5" fill="currentColor"/></g><g fill="currentColor"><circle cx="180" cy="45" r="4"/><circle cx="75" cy="150" r="4"/><circle cx="285" cy="150" r="4"/><circle cx="180" cy="255" r="4"/></g></svg><span>A WORLD IN THE MAKING</span></div><div class="story-copy"><p class="eyebrow">03 / Beyond the code</p><h2 id="story-title">Aternalex</h2><p class="story-subtitle">An imagined world. An ongoing story.</p><p>My worldbuilding and storytelling project: an interconnected fantasy setting of cities, nations, beliefs, and people. A place to explore how histories, institutions, and individual lives shape one another.</p><p class="story-note">Personal creative practice · Worldbuilding &amp; narrative</p></div></div></section>
-
-    <section class="contact-section wrap" id="contact" aria-labelledby="contact-title"><p class="eyebrow">04 / Start a conversation</p><h2 id="contact-title">Have something<br><em>in mind?</em></h2><div class="contact-bottom"><p>Let’s talk about AI, software,<br>or an idea worth exploring.</p><div class="contact-links"><a class="email-link" href="mailto:arsalan.na.bs@gmail.com">arsalan.na.bs@gmail.com <span aria-hidden="true">↗</span></a><div class="social-links"><a href="https://www.linkedin.com/in/arsalannamvar/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/Arsalan-Namvar">GitHub <span aria-hidden="true">↗</span></a></div></div></div></section>
+    <section class="contact chapter" id="contact" aria-labelledby="contact-title"><p class="label">04 / Contact</p><div class="contact-layout"><div><h2 id="contact-title">Write to me.</h2><p>AI systems, research, or a good campaign.</p></div><div class="contact-addresses"><a class="email" href="mailto:arsalan.na.bs@gmail.com">arsalan.na.bs@gmail.com <span aria-hidden="true">↗</span></a><div><a href="https://github.com/Arsalan-Namvar">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/arsalannamvar/">LinkedIn <span aria-hidden="true">↗</span></a><a href="Arsalan_Namvar_CV_2026.pdf">Read my CV <span aria-hidden="true">↗</span></a></div></div></div></section>
   </main>
-  <footer class="site-footer wrap"><span>© 2026 Arsalan Namvar</span><span>Systems &amp; stories.</span><a href="#home">Back to top <span aria-hidden="true">↑</span></a></footer>
+  <footer class="footer shell"><span>Arsalan Namvar / 2026</span><span>Tehran, Iran</span><a href="#top">Back up <span aria-hidden="true">↑</span></a></footer>
 </body>
 </html>
