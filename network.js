@@ -9,7 +9,7 @@
   const motion = document.getElementById('motion');
   const data = [
     ['me', 'Arsalan Namvar', 'AI engineer · Physics graduate · Storyteller', 0, 0, 'identity', [
-      'I’m an AI engineer at Rastaar, working on multi-agent systems and backend services. I have an M.Sc. in Physics of Complex Systems from the University of Padua.',
+      'I’m an AI engineer at Rastaar, working on multi-agent systems and backend services. I studied Physics of Complex Systems at the master’s level at the University of Padua.',
       'My research focused on network analysis. Outside engineering, I run tabletop role-playing campaigns and develop Aternalex, my fantasy setting.'
     ]],
     ['engineering', 'Engineering', 'AI agents and backend systems', -620, -280, 'branch', [
@@ -17,7 +17,7 @@
       'My work includes handling interrupted runs and model errors, tracking costs, and setting runtime limits.'
     ]],
     ['physics', 'Physics', 'Complex systems and network analysis', 600, -330, 'branch', [
-      'I completed my M.Sc. in Physics of Complex Systems at the University of Padua in 2025, after starting in 2022. My research compared networks extracted from cosmological simulations and brain imagery.',
+      'I studied Physics of Complex Systems at the master’s level at the University of Padua from 2022 to 2025. My research compared networks extracted from cosmological simulations and brain imagery.',
       'I earned my B.Sc. in Physics at Shiraz University in 2021 and studied the first year of a physics master’s there before transferring to Padua.'
     ]],
     ['stories', 'Stories', 'Tabletop role-playing and worldbuilding', -590, 420, 'branch story', [
@@ -32,7 +32,7 @@
       'My contributions include saving execution state, handling stream cancellation and model errors, tracking costs, and enforcing runtime limits.'
     ]],
     ['decomaan', 'Decomaan', 'AI-assisted film pre-production', -1030, -40, '', [
-      'I designed the backend foundation for Decomaan’s AI-assisted film pre-production workflows, including resumable agent runs, director approval steps, and budget controls.',
+      'I’m a maintainer of Decomaan. I designed the backend foundation for its AI-assisted film pre-production workflows, including resumable agent runs, director approval steps, and budget controls.',
       'My work included parallel asset generation, retry handling, saved generation results, and switching providers when a generation service failed.'
     ]],
     ['music', 'Music Prompt Enhancer', 'Telegram assistant for prompts and lyrics', -590, -700, '', [
@@ -40,7 +40,7 @@
       'It keeps conversations separate, saves workflow state in PostgreSQL, and handles concurrent requests, retries, and timeouts.'
     ]],
     ['mavara', 'Mavara', 'AI-assisted tarot reading project', -140, -610, '', [
-      'Mavara is a project in development for AI-assisted tarot readings. Its backend separates card selection, narrative generation, and storage of completed readings.',
+      'I’m the lead designer and maintainer of Mavara, a project in development for AI-assisted tarot readings. Its backend separates card selection, narrative generation, and storage of completed readings.',
       'The workflow preserves a reading’s card selection across retries. Production narrative generation is not yet enabled.'
     ]],
     ['cosmic', 'Cosmic web and brain networks', 'Comparative network analysis', 1130, -480, '', [
