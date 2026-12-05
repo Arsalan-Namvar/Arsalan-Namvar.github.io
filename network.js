@@ -71,12 +71,9 @@
       'I built a TypeScript plugin for Obsidian that adjusts graph edge thickness based on the number of links between notes.',
       'It updates the index when files change and provides controls for thickness scaling and limits.'
     ], ['https://github.com/Arsalan-Namvar/weighted-graph-plugin', 'View source ↗']],
-    ['contact', 'Contact', 'Tehran, Iran', -120, 650, 'branch', [
-      'Email me to discuss AI engineering, software development, research, or tabletop role-playing. My public projects are on GitHub, and my professional profile is on LinkedIn.'
-    ], ['mailto:arsalan.na.bs@gmail.com', 'arsalan.na.bs@gmail.com ↗']]
   ];
   const links = [
-    ['me', 'engineering'], ['me', 'physics'], ['me', 'stories'], ['me', 'software'], ['me', 'contact'],
+    ['me', 'engineering'], ['me', 'physics'], ['me', 'stories'], ['me', 'software'],
     ['engineering', 'gomaan'], ['engineering', 'decomaan'], ['engineering', 'music'], ['engineering', 'mavara'],
     ['physics', 'cosmic'], ['physics', 'quantum'], ['physics', 'social'], ['physics', 'protein'],
     ['stories', 'aternalex'], ['software', 'syncjetty'], ['software', 'eclipse'], ['software', 'weighted'],
@@ -100,7 +97,6 @@
     syncjetty: ['M7 17H6a4 4 0 0 1-1-8 7 7 0 0 1 13-1 5 5 0 0 1 1 9h-2M9 14l3-3 3 3m-3-3v11', 'M95 48H55a17 17 0 0 1-4-34 26 26 0 0 1 47-1 18 18 0 0 1 8 35M110 31h83m-10-7 10 7-10 7M193 66h-83m10-7-10 7 10 7M215 17h74v67h-74Zm-10 77h94M230 31h14l6 7h23v28h-43Z', 'Cloud files flowing into a native desktop filesystem'],
     eclipse: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM15 4a9 9 0 0 0 0 16M2 12h5m10 0h5', 'M45 16h230v78H45Zm0 15h230M58 23h22m141 0h39M58 43h70v38H58Zm84 0h120v38H142Zm11 10 8 6-8 6m17 0h29M140 94v10m40-10v10m-53 0h66M112 48a13 13 0 1 0 0 26 16 16 0 0 1 0-26Z', 'A crescent within a sparse desktop workspace'],
     weighted: ['M5 5l14 3-6 11ZM5 5l8 14M7 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm14 3a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-6 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z', 'M28 26l58 51 51-56 57 64 46-54 57 43M28 26l109-5 103 10M86 77l108 8 103-11', 'A note graph whose strongest relationships have visibly thicker edges'],
-    contact: ['M2 5h20v14H2Zm0 0 10 8L22 5', 'M112 29h96v58h-96Zm0 0 48 35 48-35M112 87l33-32m63 32-33-32M19 54h67m-13-8 13 8-13 8m161-8h67m-13-8 13 8-13 8', 'An open correspondence connecting two sides of the network']
   };
   const illustrationAccents = {
     engineering: 'M12 55h55m22 0 42-32h55m22 0 39 32h56M74 55l4 4 6-9',
@@ -119,7 +115,6 @@
     syncjetty: 'M110 31h83m-10-7 10 7-10 7M193 66h-83m10-7-10 7 10 7',
     eclipse: 'M112 48a13 13 0 1 0 0 26 16 16 0 0 1 0-26Z',
     weighted: 'M86 77l51-56 57 64',
-    contact: 'M112 29l48 35 48-35'
   };
   function nodeDrawing(path, className, label, accent) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -149,6 +144,37 @@
     id, title, subtitle, x, y, homeX: x, homeY: y, vx: 0, vy: 0, kind, paragraphs, external, width: 0, height: 0
   }));
   const byId = new Map(nodes.map(node => [node.id, node]));
+  const contact = document.getElementById('contact');
+  const locationTrail = document.getElementById('location');
+  const chapters = ['engineering', 'physics', 'software', 'stories'];
+  const parents = new Map();
+  for (const [chapter, child] of links) {
+    if (chapters.includes(chapter) && !chapters.includes(child) && !parents.has(child)) parents.set(child, chapter);
+  }
+  const route = ['me', 'engineering', 'gomaan', 'physics', 'cosmic', 'software', 'syncjetty', 'stories', 'aternalex'];
+  function nextStop(node) {
+    const index = route.indexOf(node.id);
+    if (index >= 0) return route[index + 1] || 'contact';
+    const chapter = parents.get(node.id);
+    return chapters[chapters.indexOf(chapter) + 1] || 'contact';
+  }
+  function updateLocation() {
+    const path = [byId.get('me')];
+    if (active.id !== 'me') {
+      const parent = parents.get(active.id);
+      if (parent) path.push(byId.get(parent));
+      path.push(active);
+    }
+    locationTrail.replaceChildren();
+    for (const [index, node] of path.entries()) {
+      if (index) locationTrail.append(document.createTextNode(' / '));
+      const link = document.createElement('a');
+      link.href = `#${node.id}`;
+      link.textContent = node.id === 'me' ? 'About' : node.title;
+      if (node === active) link.setAttribute('aria-current', 'location');
+      locationTrail.append(link);
+    }
+  }
   const edges = links.map(([a, b]) => ({ a: byId.get(a), b: byId.get(b), length: Math.hypot(byId.get(a).x - byId.get(b).x, byId.get(a).y - byId.get(b).y) }));
   const camera = { x: 0, y: 0, scale: 1, tx: 0, ty: 0, ts: 1 };
   let width = innerWidth, height = innerHeight;
@@ -203,14 +229,14 @@
     const related = new Set(neighbours(hover || active));
     world.classList.toggle('has-focus', active.element.classList.contains('open'));
     for (const node of nodes) node.element.classList.toggle('related', related.has(node));
-    for (const link of document.querySelectorAll('nav a')) {
-      if (link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
+    for (const link of document.querySelectorAll('.navigation nav a')) {
+      if (link.hash === `#${parents.get(active.id) || active.id}` && active.element.classList.contains('open')) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
   }
   function focusCamera(node) {
     cameraNode = node;
-    camera.ts = Math.min(node.id === 'me' ? .82 : 1, (width - (mobile.matches ? 50 : 160)) / node.width, (height - 240) / node.height);
+    camera.ts = Math.min(node.id === 'me' ? .82 : 1, (width - (mobile.matches ? 50 : 160)) / node.width, (height - 280) / node.height);
     camera.ts = Math.max(.2, camera.ts);
     camera.tx = -node.x;
     camera.ty = -node.y;
@@ -227,6 +253,7 @@
     }
     focusCamera(node);
     mark();
+    updateLocation();
     document.getElementById('announcement').textContent = `${node.title} opened. ${neighbours(node).map(n => n.title).join(', ')} connected.`;
     if (moveFocus) node.button.focus({ preventScroll: true });
     wake();
@@ -256,7 +283,7 @@
       p.textContent = text;
       content.append(p);
     }
-    const outbound = node.id === 'contact' ? [node.external, ['https://github.com/Arsalan-Namvar', 'GitHub ↗'], ['https://www.linkedin.com/in/arsalannamvar/', 'LinkedIn ↗'], ['Arsalan_Namvar_CV_2026.pdf', 'Read my CV ↗']] : node.external ? [node.external] : [];
+    const outbound = node.external ? [node.external] : [];
     for (const [url, label] of outbound) {
       const p = document.createElement('p'), a = document.createElement('a');
       a.href = url;
@@ -264,6 +291,27 @@
       p.append(a);
       content.append(p);
     }
+    const journey = document.createElement('div');
+    journey.className = 'journey';
+    const prompt = document.createElement('p');
+    const next = nextStop(node);
+    prompt.textContent = node.id === 'me'
+      ? 'A suggested route through my work. Start with AI systems, or choose a topic above.'
+      : next === 'contact' ? 'Have a question or a project in mind?' : {
+        engineering: 'Gomaan is an example of my work on agent orchestration and human review.',
+        gomaan: 'Before AI engineering, I studied physics and network structure.',
+        physics: 'My Padua research applied network analysis to cosmological simulations and brain imagery.',
+        cosmic: 'I also build software for my own desktop and notes.',
+        software: 'SyncJetty is my project for accessing Google Drive from Linux.',
+        syncjetty: 'Outside software, I run tabletop role-playing campaigns.',
+        stories: 'Aternalex is the setting I develop for those campaigns.'
+      }[node.id] || 'Continue to the next topic, or explore the connections below.';
+    const onward = document.createElement('a');
+    onward.href = `#${next}`;
+    onward.textContent = node.id === 'me' ? 'Start with my AI work →' : next === 'contact' ? 'Get in touch →' : `Next: ${byId.get(next).title} →`;
+    if (next === 'contact') onward.setAttribute('aria-haspopup', 'dialog');
+    journey.append(prompt, onward);
+    content.append(journey);
     const related = document.createElement('div');
     related.className = 'connections';
     for (const next of neighbours(node)) {
@@ -313,11 +361,31 @@
     if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
     openNode(byId.get(id), moveFocus);
   }
+  function showContact() {
+    finishOpening();
+    if (!contact.open) contact.showModal();
+  }
+  contact.addEventListener('close', () => {
+    if (location.hash === '#contact') history.replaceState(null, '', `#${active.id}`);
+  });
+  function syncLocation() {
+    if (location.hash === '#contact') showContact();
+    else {
+      if (contact.open) contact.close();
+      openNode(byId.get(location.hash.slice(1)) || byId.get('me'));
+    }
+  }
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
-    if (!link || !byId.has(link.hash.slice(1))) return;
-    event.preventDefault();
-    navigate(link.hash.slice(1), true);
+    if (!link) return;
+    if (link.hash === '#contact') {
+      event.preventDefault();
+      if (location.hash !== '#contact') history.pushState(null, '', '#contact');
+      showContact();
+    } else if (byId.has(link.hash.slice(1))) {
+      event.preventDefault();
+      navigate(link.hash.slice(1), true);
+    }
   });
   function overview() {
     for (const node of nodes) {
@@ -327,6 +395,10 @@
       measure(node);
     }
     mark();
+    const reset = document.createElement('a');
+    reset.href = '#me';
+    reset.textContent = 'Whole network — return to About';
+    locationTrail.replaceChildren(reset);
     const left = Math.min(...nodes.map(n => n.x - n.width / 2)) - 80;
     const right = Math.max(...nodes.map(n => n.x + n.width / 2)) + 80;
     const top = Math.min(...nodes.map(n => n.y - n.height / 2)) - 60;
@@ -439,11 +511,12 @@
   document.getElementById('zoom-in').addEventListener('click', () => zoom(1.25));
   document.getElementById('zoom-out').addEventListener('click', () => zoom(.8));
   document.addEventListener('keydown', event => {
+    if (contact.open) return;
     if (event.key === 'Escape') { overview(); }
     if (event.key === 'Home' && !event.target.closest('a')) { event.preventDefault(); navigate('me', true); }
   });
-  window.addEventListener('popstate', () => openNode(byId.get(location.hash.slice(1)) || byId.get('me')));
-  window.addEventListener('hashchange', () => openNode(byId.get(location.hash.slice(1)) || byId.get('me')));
+  window.addEventListener('popstate', syncLocation);
+  window.addEventListener('hashchange', syncLocation);
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && frame !== null) { cancelAnimationFrame(frame); frame = null; }
@@ -590,4 +663,5 @@
     for (const node of nodes) node.element.style.setProperty('--arrival', node.id === 'me' ? 1 : 0);
   }
   updateMotion();
+  if (location.hash === '#contact') showContact();
 })();
