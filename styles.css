@@ -20,9 +20,6 @@ nav a[aria-current] { color: var(--text); }
 .location { position: fixed; top: 76px; left: 40px; right: 40px; z-index: 4; display: block; color: var(--muted); font-size: 12px; line-height: 1.6; pointer-events: none; }
 .location a { pointer-events: auto; }
 .location a[aria-current] { color: var(--text); }
-.journey { margin: 22px 0; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.node-content .journey p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: var(--muted); }
-.node-content .journey > a { color: var(--accent); }
 #contact { width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 28px; border: 1px solid var(--line); background: var(--bg); color: var(--text); overflow: auto; }
 #contact::backdrop { background: #090c0bba; }
 #contact form { display: flex; justify-content: flex-end; }
@@ -44,6 +41,7 @@ nav a[aria-current] { color: var(--text); }
 .node-heading { position: relative; display: block; padding: 12px 0 9px 40px; border: 0; text-align: left; background: none; color: var(--text); cursor: pointer; max-width: 100%; }
 .node-icon { position: absolute; left: 0; top: 14px; width: 23px; height: 23px; color: var(--muted); transition: color .3s; pointer-events: none; }
 .node-heading:hover .node-icon, .node.open > .node-heading .node-icon, .node.related .node-icon { color: var(--accent); }
+.node.continuation:not(.open) .node-title { color: var(--accent); }
 .node-illustration { display: block; width: 100%; height: 96px; margin: 3px 0 22px; color: var(--muted); }
 .illustration-accent { stroke: var(--accent); stroke-width: 1.8; }
 #weighted .illustration-accent { stroke-width: 3; }
@@ -68,7 +66,9 @@ nav a[aria-current] { color: var(--text); }
 .node-content a { color: var(--text); border-bottom: 1px solid #687269; padding-bottom: 3px; }
 .node-content a:hover { color: var(--accent); border-color: var(--accent); }
 .node-content .connections { display: flex; gap: 10px 24px; flex-wrap: wrap; margin-top: 20px; }
-.node-content .connections a { color: var(--accent); font-size: 15px; border-color: #d7a58d40; }
+.node-content .connections a { color: var(--muted); font-size: 15px; border-color: transparent; transition: color .3s, border-color .3s; }
+.node-content .connections a.continuation { color: var(--accent); border-color: #d7a58d60; }
+.node-content .connections a:hover, .node-content .connections a:focus-visible { color: var(--text); border-color: var(--accent); }
 .node-content .close-node { display: block; margin-top: 25px; padding: 4px 0; color: var(--muted); border: 0; background: none; cursor: pointer; font-size: 13px; }
 .node-content .close-node:hover { color: var(--text); }
 .node.story .node-title { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
@@ -90,7 +90,6 @@ nav a[aria-current] { color: var(--text); }
   .navigation nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; font-size: 12px; }
   .location { top: 104px; left: 18px; right: 18px; font-size: 11px; }
   #contact { padding: 20px; }
-  .node-content .journey p { font-size: 14px; }
   .controls { padding: 15px 16px; flex-direction: column; gap: 12px; }
   .controls p { font-size: 11px; }
   .view-controls button { height: 42px; }

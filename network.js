@@ -151,13 +151,8 @@
   for (const [chapter, child] of links) {
     if (chapters.includes(chapter) && !chapters.includes(child) && !parents.has(child)) parents.set(child, chapter);
   }
-  const route = ['me', 'engineering', 'gomaan', 'physics', 'cosmic', 'software', 'syncjetty', 'stories', 'aternalex'];
-  function nextStop(node) {
-    const index = route.indexOf(node.id);
-    if (index >= 0) return route[index + 1] || 'contact';
-    const chapter = parents.get(node.id);
-    return chapters[chapters.indexOf(chapter) + 1] || 'contact';
-  }
+  const visited = new Set();
+  let continuation = null;
   function updateLocation() {
     const path = [byId.get('me')];
     if (active.id !== 'me') {
@@ -226,9 +221,18 @@
     node.height = node.element.offsetHeight;
   }
   function mark() {
+    const open = active.element.classList.contains('open');
+    const connected = neighbours(active);
+    continuation = open ? connected.find(node => !visited.has(node.id) && node.id !== parents.get(active.id)) || null : null;
     const related = new Set(neighbours(hover || active));
     world.classList.toggle('has-focus', active.element.classList.contains('open'));
-    for (const node of nodes) node.element.classList.toggle('related', related.has(node));
+    for (const node of nodes) {
+      node.element.classList.toggle('related', related.has(node));
+      node.element.classList.toggle('continuation', node === continuation);
+    }
+    for (const link of active.content.querySelectorAll('.connections a')) {
+      link.classList.toggle('continuation', link.hash === `#${continuation?.id}`);
+    }
     for (const link of document.querySelectorAll('.navigation nav a')) {
       if (link.hash === `#${parents.get(active.id) || active.id}` && active.element.classList.contains('open')) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -244,6 +248,8 @@
   }
   function openNode(node, moveFocus = false) {
     active = node;
+    hover = null;
+    visited.add(node.id);
     for (const other of nodes) {
       const open = other === node;
       other.element.classList.toggle('open', open);
@@ -291,33 +297,16 @@
       p.append(a);
       content.append(p);
     }
-    const journey = document.createElement('div');
-    journey.className = 'journey';
-    const prompt = document.createElement('p');
-    const next = nextStop(node);
-    prompt.textContent = node.id === 'me'
-      ? 'A suggested route through my work. Start with AI systems, or choose a topic above.'
-      : next === 'contact' ? 'Have a question or a project in mind?' : {
-        engineering: 'Gomaan is an example of my work on agent orchestration and human review.',
-        gomaan: 'Before AI engineering, I studied physics and network structure.',
-        physics: 'My Padua research applied network analysis to cosmological simulations and brain imagery.',
-        cosmic: 'I also build software for my own desktop and notes.',
-        software: 'SyncJetty is my project for accessing Google Drive from Linux.',
-        syncjetty: 'Outside software, I run tabletop role-playing campaigns.',
-        stories: 'Aternalex is the setting I develop for those campaigns.'
-      }[node.id] || 'Continue to the next topic, or explore the connections below.';
-    const onward = document.createElement('a');
-    onward.href = `#${next}`;
-    onward.textContent = node.id === 'me' ? 'Start with my AI work →' : next === 'contact' ? 'Get in touch →' : `Next: ${byId.get(next).title} →`;
-    if (next === 'contact') onward.setAttribute('aria-haspopup', 'dialog');
-    journey.append(prompt, onward);
-    content.append(journey);
     const related = document.createElement('div');
     related.className = 'connections';
     for (const next of neighbours(node)) {
       const a = document.createElement('a');
       a.href = `#${next.id}`;
-      a.textContent = `${next.title} ↗`;
+      a.textContent = next.title;
+      a.addEventListener('pointerenter', () => { hover = next; mark(); wake(); });
+      a.addEventListener('pointerleave', () => { hover = null; mark(); wake(); });
+      a.addEventListener('focus', () => { hover = next; mark(); wake(); });
+      a.addEventListener('blur', () => { hover = null; mark(); wake(); });
       related.append(a);
     }
     const close = document.createElement('button');
@@ -626,8 +615,9 @@
       const { a, b } = edge;
       const dx = b.x - a.x, dy = b.y - a.y;
       const connected = a === highlighted || b === highlighted;
-      ctx.lineWidth = (connected ? 1.2 : .65) / s;
-      ctx.strokeStyle = connected ? '#c1a188aa' : '#71827244';
+      const inviting = (a === active && b === continuation) || (b === active && a === continuation);
+      ctx.lineWidth = (inviting ? 1.5 : connected ? 1 : .65) / s;
+      ctx.strokeStyle = inviting ? '#d7a58dcc' : connected ? '#b5bca477' : '#71827244';
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       const progress = arrival(a.id === 'me' ? 100 + index * 65 : 850 + index * 12, 650);
@@ -638,8 +628,9 @@
       const endY = u * u * u * a.y + 3 * u * u * progress * c1y + 3 * u * progress * progress * c2y + progress * progress * progress * b.y;
       ctx.bezierCurveTo(a.x + (c1x - a.x) * progress, a.y + (c1y - a.y) * progress, u * u * a.x + 2 * u * progress * c1x + progress * progress * c2x, u * u * a.y + 2 * u * progress * c1y + progress * progress * c2y, endX, endY);
       ctx.stroke();
-      if (!opening && !paused && !reduced.matches && connected) {
-        const t = (time * .07 + index * .17) % 1, u = 1 - t;
+      if (!opening && !paused && !reduced.matches && inviting) {
+        const phase = (time * .07) % 1;
+        const t = a === active ? phase : 1 - phase, u = 1 - t;
         const x = u * u * u * a.x + 3 * u * u * t * (a.x + dx * .45 - dy * .08) + 3 * u * t * t * (b.x - dx * .4 - dy * .08) + t * t * t * b.x;
         const y = u * u * u * a.y + 3 * u * u * t * (a.y + dy * .25) + 3 * u * t * t * (b.y - dy * .2) + t * t * t * b.y;
         ctx.fillStyle = '#d7b79c';
