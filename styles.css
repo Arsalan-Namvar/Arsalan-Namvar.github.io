@@ -23,7 +23,7 @@ nav a[aria-current] { color: var(--text); }
 #world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
 .node { position: absolute; top: 0; left: 0; width: max-content; max-width: 430px; cursor: default; isolation: isolate; transition: opacity .45s; }
 .node::before { content: ''; position: absolute; inset: -18px -24px; z-index: -1; background: radial-gradient(ellipse at center, var(--bg) 60%, transparent 76%); pointer-events: none; }
-.node.open::before { inset: -65px -85px; background: radial-gradient(ellipse at center, #202920e8 0%, #141615f5 48%, #14161500 74%); }
+.node.open::after { content: ''; position: absolute; inset: -18px -24px; pointer-events: none; background: linear-gradient(var(--accent), var(--accent)) left top / 18px 1px no-repeat, linear-gradient(var(--accent), var(--accent)) left top / 1px 18px no-repeat, linear-gradient(var(--accent), var(--accent)) right bottom / 18px 1px no-repeat, linear-gradient(var(--accent), var(--accent)) right bottom / 1px 18px no-repeat; opacity: .4; }
 #world.has-focus .node:not(.open):not(.related):not(:focus-within):not(:hover) { opacity: .7; }
 .node-heading { position: relative; display: block; padding: 12px 0 9px 23px; border: 0; text-align: left; background: none; color: var(--text); cursor: pointer; max-width: 100%; }
 .node-heading::before { content: ''; position: absolute; left: 0; top: 23px; width: 6px; height: 6px; background: #9aa89a; border-radius: 50%; box-shadow: 0 0 0 5px #9aa89a0b; transition: background .3s, box-shadow .3s; }
