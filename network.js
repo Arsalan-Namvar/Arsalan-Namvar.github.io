@@ -281,16 +281,13 @@
     if (node.id === 'me') {
       const portrait = document.createElement('picture');
       portrait.className = 'identity-portrait';
-      const vector = document.createElement('source');
-      vector.type = 'image/svg+xml';
-      vector.srcset = 'assets/portrait-line-art.svg';
       const image = document.createElement('img');
       image.src = 'assets/portrait.png';
       image.alt = 'Line-art portrait of Arsalan Namvar';
       image.width = 1254;
       image.height = 1254;
       image.draggable = false;
-      portrait.append(vector, image);
+      portrait.append(image);
       button.append(portrait, title, subtitle);
     } else button.append(nodeDrawing(artwork[node.id][0], 'node-icon'), title, subtitle);
     const content = document.createElement('div');
