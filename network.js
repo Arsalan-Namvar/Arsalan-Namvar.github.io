@@ -94,10 +94,10 @@
     quantum: ['M2 5v16h20M5 8c3 0 3 10 7 10S16 8 20 8M4 13h17', 'M25 15v80h274M51 25v53h212V25M65 76c43 0 48-49 92-49s48 49 92 49M51 53h212M105 99v4m52-4v4m52-4v4', 'A potential well with a wave-shaped ground-state illustration'],
     social: ['M8 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm12 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-6 13a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM8 6h8M7 8l4 9m6-9-4 9', 'M26 55l29-34 39 13 20 42-52 17-36-38 68-21-32 59-7-72 59 55M205 31l43-12 47 33-27 41-48-14-15-48 63 62-20-74-28 60 75-27', 'Two opinion clusters linked by a small number of bridges'],
     protein: ['M4 5h14v7H7v7h13M4 3v4m14-4v4M5 12h4m-4 7h4m11-2v4', 'M30 30h52v50h52V30h52v50h52V30h52', 'A polymer chain folding along a self-avoiding lattice path'],
-    aternalex: ['M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3Zm7-3v17m6-14v17M5 11l1-2m12 4 1-3', null],
-    syncjetty: ['M7 17H6a4 4 0 0 1-1-8 7 7 0 0 1 13-1 5 5 0 0 1 1 9h-2M9 14l3-3 3 3m-3-3v11', null],
+    aternalex: ['M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3Zm7-3v17m6-14v17M5 11l1-2m12 4 1-3', 'M18 88c36-48 46 3 84-36s61-38 88-16 66 44 112-14M24 23l8-13 8 13m6 8 9-16 9 16m8-7 8-13 8 13m128 59 9-16 9 16m7-8 8-13 8 13M34 68l6-6 6 6v10H34Zm118-33 6-6 6 6v10h-12Zm113 5 6-6 6 6v10h-12ZM116 88h50m-25-10v20M280 8v14m-7-7h14', 'An imagined atlas fragment with mountain ranges, settlements, and a winding route'],
+    syncjetty: ['M7 17H6a4 4 0 0 1-1-8 7 7 0 0 1 13-1 5 5 0 0 1 1 9h-2M9 14l3-3 3 3m-3-3v11', 'M95 48H55a17 17 0 0 1-4-34 26 26 0 0 1 47-1 18 18 0 0 1 8 35M110 31h83m-10-7 10 7-10 7M193 66h-83m10-7-10 7 10 7M215 17h74v67h-74Zm-10 77h94M230 31h14l6 7h23v28h-43Z', 'Cloud files flowing into a native desktop filesystem'],
     eclipse: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM15 4a9 9 0 0 0 0 16M2 12h5m10 0h5', 'M45 16h230v78H45Zm0 15h230M58 23h22m141 0h39M58 43h70v38H58Zm84 0h120v38H142Zm11 10 8 6-8 6m17 0h29M140 94v10m40-10v10m-53 0h66M112 48a13 13 0 1 0 0 26 16 16 0 0 1 0-26Z', 'A crescent within a sparse desktop workspace'],
-    weighted: ['M5 5l14 3-6 11ZM5 5l8 14M7 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm14 3a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-6 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z', null],
+    weighted: ['M5 5l14 3-6 11ZM5 5l8 14M7 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm14 3a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-6 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z', 'M28 26l58 51 51-56 57 64 46-54 57 43M28 26l109-5 103 10M86 77l108 8 103-11', 'A note graph whose strongest relationships have visibly thicker edges'],
     contact: ['M2 5h20v14H2Zm0 0 10 8L22 5', 'M112 29h96v58h-96Zm0 0 48 35 48-35M112 87l33-32m63 32-33-32M19 54h67m-13-8 13 8-13 8m161-8h67m-13-8 13 8-13 8', 'An open correspondence connecting two sides of the network']
   };
   const illustrationAccents = {
@@ -113,7 +113,10 @@
     quantum: 'M65 76c43 0 48-49 92-49s48 49 92 49',
     social: 'M114 76l91-45M94 34l126 45',
     protein: 'M36 30a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm52 0a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm0 50a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm52 0a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm0-50a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm52 0a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm0 50a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm52 0a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm0-50a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm52 0a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z',
+    aternalex: 'M18 88c36-48 46 3 84-36s61-38 88-16 66 44 112-14',
+    syncjetty: 'M110 31h83m-10-7 10 7-10 7M193 66h-83m10-7-10 7 10 7',
     eclipse: 'M112 48a13 13 0 1 0 0 26 16 16 0 0 1 0-26Z',
+    weighted: 'M86 77l51-56 57 64',
     contact: 'M112 29l48 35 48-35'
   };
   function nodeDrawing(path, className, label, accent) {
@@ -139,84 +142,6 @@
       svg.append(detail);
     }
     return svg;
-  }
-  function nodeArtifact(id) {
-    if (!['aternalex', 'syncjetty', 'weighted'].includes(id)) return null;
-    const figure = document.createElement('figure');
-    figure.className = `node-artifact artifact-${id}`;
-    const caption = document.createElement('figcaption');
-    if (id === 'aternalex') {
-      const link = document.createElement('a');
-      link.href = 'assets/monolith-sea.webp';
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.setAttribute('aria-label', 'Open the Monolith Sea map in a new tab');
-      const image = document.createElement('img');
-      image.src = 'assets/monolith-sea.webp';
-      image.alt = 'The Monolith Sea and its surrounding lands, from the Aternalex atlas';
-      image.width = 390;
-      image.height = 126;
-      image.decoding = 'async';
-      link.append(image);
-      const quote = document.createElement('blockquote');
-      quote.textContent = 'Its independence is fiercely guarded, and its governance is a blend of oligarchy and meritocracy.';
-      caption.textContent = 'The Monolith Sea map and an excerpt from the Free City of Lucentia atlas entry';
-      figure.append(link, quote);
-    } else if (id === 'syncjetty') {
-      const pre = document.createElement('pre');
-      const code = document.createElement('code');
-      code.textContent = 'impl Drop for Reservation {\n    fn drop(&mut self) {\n        self.total.fetch_sub(\n            self.bytes, Ordering::SeqCst\n        );\n    }\n}';
-      pre.append(code);
-      const source = document.createElement('a');
-      source.href = 'https://github.com/Arsalan-Namvar/syncjetty/blob/3660791a5a01dc033930e7894f8027a0a55fec72/src/cache.rs#L14-L16';
-      source.textContent = 'From cache.rs ↗';
-      caption.append('Reserved disk space is released when the reservation leaves scope. ', source);
-      figure.append(pre);
-    } else {
-      const drawing = nodeDrawing('M52 55h216M56 55a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm216 0a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z', 'artifact-graph', 'Illustrative link between Note A and Note B');
-      const edge = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      edge.setAttribute('d', 'M56 55h208');
-      edge.setAttribute('class', 'illustration-accent');
-      drawing.append(edge);
-      for (const [x, text] of [[52, 'Note A'], [268, 'Note B']]) {
-        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        label.setAttribute('x', x);
-        label.setAttribute('y', '86');
-        label.setAttribute('text-anchor', 'middle');
-        label.textContent = text;
-        drawing.append(label);
-      }
-      const label = document.createElement('label');
-      label.className = 'artifact-control';
-      label.htmlFor = 'reference-count';
-      label.textContent = 'References between notes';
-      const output = document.createElement('output');
-      output.htmlFor = 'reference-count';
-      output.setAttribute('aria-live', 'polite');
-      const slider = document.createElement('input');
-      slider.id = 'reference-count';
-      slider.type = 'range';
-      slider.min = '1';
-      slider.max = '8';
-      slider.step = '1';
-      slider.value = '3';
-      const update = () => {
-        const count = Number(slider.value);
-        edge.style.strokeWidth = count;
-        output.value = `${count} references`;
-        slider.setAttribute('aria-valuetext', `${count} references; edge width ${count}`);
-      };
-      slider.addEventListener('input', update);
-      update();
-      label.append(output);
-      const source = document.createElement('a');
-      source.href = 'https://github.com/Arsalan-Namvar/weighted-graph-plugin/blob/5983ce447cc520a444f53aa9b6e3beefc469cda8/src/graph/edge-weighting.ts';
-      source.textContent = 'Plugin’s weighting rule ↗';
-      caption.append('Interactive example, not a vault capture. Linear weighting, multiplier 1. ', source);
-      figure.append(drawing, label, slider);
-    }
-    figure.append(caption);
-    return figure;
   }
   const nodes = data.map(([id, title, subtitle, x, y, kind, paragraphs, external]) => ({
     id, title, subtitle, x, y, homeX: x, homeY: y, vx: 0, vy: 0, kind, paragraphs, external, width: 0, height: 0
@@ -323,9 +248,7 @@
     const content = document.createElement('div');
     content.id = `${node.id}-content`;
     content.className = 'node-content';
-    const artifact = nodeArtifact(node.id);
-    if (artifact) content.append(artifact);
-    else if (artwork[node.id][1]) content.append(nodeDrawing(artwork[node.id][1], 'node-illustration', artwork[node.id][2], illustrationAccents[node.id]));
+    if (artwork[node.id][1]) content.append(nodeDrawing(artwork[node.id][1], 'node-illustration', artwork[node.id][2], illustrationAccents[node.id]));
     for (const text of node.paragraphs) {
       const p = document.createElement('p');
       p.textContent = text;
@@ -443,7 +366,7 @@
     }
   }
   surface.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || event.target.closest('a, input, .close-node')) return;
+    if (event.button !== 0 || event.target.closest('a, .close-node')) return;
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (pointers.size === 2) { beginGesture(); return; }
     const article = event.target.closest('.node');
@@ -515,7 +438,7 @@
   document.getElementById('zoom-out').addEventListener('click', () => zoom(.8));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') { overview(); }
-    if (event.key === 'Home' && !event.target.closest('a, input')) { event.preventDefault(); navigate('me', true); }
+    if (event.key === 'Home' && !event.target.closest('a')) { event.preventDefault(); navigate('me', true); }
   });
   window.addEventListener('popstate', () => openNode(byId.get(location.hash.slice(1)) || byId.get('me')));
   window.addEventListener('hashchange', () => openNode(byId.get(location.hash.slice(1)) || byId.get('me')));
