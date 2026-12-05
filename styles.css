@@ -66,7 +66,7 @@ nav a[aria-current] { color: var(--text); }
 .node-content a { color: var(--text); border-bottom: 1px solid #687269; padding-bottom: 3px; }
 .node-content a:hover { color: var(--accent); border-color: var(--accent); }
 .node-content .connections { display: flex; gap: 10px 24px; flex-wrap: wrap; margin-top: 20px; }
-.node-content .connections a { color: var(--muted); font-size: 15px; border-color: transparent; transition: color .3s, border-color .3s; }
+.node-content .connections a { color: var(--accent); font-size: 15px; border-color: #d7a58d40; transition: color .3s, border-color .3s; }
 .node-content .connections a.continuation { color: var(--accent); border-color: #d7a58d60; }
 .node-content .connections a:hover, .node-content .connections a:focus-visible { color: var(--text); border-color: var(--accent); }
 .node-content .close-node { display: block; margin-top: 25px; padding: 4px 0; color: var(--muted); border: 0; background: none; cursor: pointer; font-size: 13px; }

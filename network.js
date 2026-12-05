@@ -616,8 +616,8 @@
       const dx = b.x - a.x, dy = b.y - a.y;
       const connected = a === highlighted || b === highlighted;
       const inviting = (a === active && b === continuation) || (b === active && a === continuation);
-      ctx.lineWidth = (inviting ? 1.5 : connected ? 1 : .65) / s;
-      ctx.strokeStyle = inviting ? '#d7a58dcc' : connected ? '#b5bca477' : '#71827244';
+      ctx.lineWidth = (inviting ? 1.5 : connected ? 1.2 : .65) / s;
+      ctx.strokeStyle = inviting ? '#d7a58dcc' : connected ? '#c1a188aa' : '#71827244';
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       const progress = arrival(a.id === 'me' ? 100 + index * 65 : 850 + index * 12, 650);
@@ -629,12 +629,29 @@
       ctx.bezierCurveTo(a.x + (c1x - a.x) * progress, a.y + (c1y - a.y) * progress, u * u * a.x + 2 * u * progress * c1x + progress * progress * c2x, u * u * a.y + 2 * u * progress * c1y + progress * progress * c2y, endX, endY);
       ctx.stroke();
       if (!opening && !paused && !reduced.matches && inviting) {
-        const phase = (time * .07) % 1;
-        const t = a === active ? phase : 1 - phase, u = 1 - t;
-        const x = u * u * u * a.x + 3 * u * u * t * (a.x + dx * .45 - dy * .08) + 3 * u * t * t * (b.x - dx * .4 - dy * .08) + t * t * t * b.x;
-        const y = u * u * u * a.y + 3 * u * u * t * (a.y + dy * .25) + 3 * u * t * t * (b.y - dy * .2) + t * t * t * b.y;
-        ctx.fillStyle = '#d7b79c';
-        ctx.beginPath(); ctx.arc(x, y, 1.8 / s, 0, Math.PI * 2); ctx.fill();
+        const phase = (time * .2) % 1;
+        const envelope = Math.min(1, phase * 10, (1 - phase) * 10);
+        ctx.save();
+        ctx.strokeStyle = '#e8b99c';
+        ctx.lineCap = 'round';
+        let previousX = 0, previousY = 0;
+        for (let step = 0; step <= 12; step++) {
+          const position = Math.max(0, phase - .12 + step * .01);
+          const t = a === active ? position : 1 - position, u = 1 - t;
+          const x = u * u * u * a.x + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * b.x;
+          const y = u * u * u * a.y + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * b.y;
+          if (step) {
+            ctx.globalAlpha = envelope * (step / 12) ** 2;
+            ctx.lineWidth = (.6 + step * .22) / s;
+            ctx.beginPath(); ctx.moveTo(previousX, previousY); ctx.lineTo(x, y); ctx.stroke();
+          }
+          previousX = x; previousY = y;
+        }
+        ctx.globalAlpha = envelope;
+        ctx.fillStyle = '#f0d7b8';
+        const radius = (3.2 + .5 * Math.sin(phase * Math.PI * 4)) / s;
+        ctx.beginPath(); ctx.arc(previousX, previousY, radius, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
       }
     }
     ctx.restore();
