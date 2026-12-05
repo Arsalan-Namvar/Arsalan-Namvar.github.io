@@ -8,69 +8,71 @@
   const mobile = matchMedia('(max-width: 700px)');
   const motion = document.getElementById('motion');
   const data = [
-    ['me', 'Arsalan Namvar', 'AI engineer · Physicist · Storyteller', 0, 0, 'identity', [
-      'I build agent systems at Rastaar. Before that, I studied the physics of complex systems at the University of Padua.',
-      'Networks run through my work: agents that collaborate, patterns shared by brains and the cosmic web, and the people and places of Aternalex.'
+    ['me', 'Arsalan Namvar', 'AI engineer · Physics graduate · Storyteller', 0, 0, 'identity', [
+      'I’m an AI engineer at Rastaar, working on multi-agent systems and backend services. I have an M.Sc. in Physics of Complex Systems from the University of Padua.',
+      'My research focused on network analysis. Outside engineering, I run tabletop role-playing campaigns and develop Aternalex, my fantasy setting.'
     ]],
-    ['engineering', 'Engineering', 'Agents that can finish what they start', -620, -280, 'branch', [
-      'At Rastaar, I work on orchestration, streaming, durable execution, and human review. Since February 2026.',
-      'Most of my work happens where a convincing demo becomes a dependable system: cancellation, retries, model failures, budgets, and state that survives interruptions.'
+    ['engineering', 'Engineering', 'AI agents and backend systems', -620, -280, 'branch', [
+      'I’ve worked as an AI engineer at Rastaar since February 2026. I build systems that coordinate AI agents, save workflow state, stream results, and pause for human review.',
+      'My work includes handling interrupted runs and model errors, tracking costs, and setting runtime limits.'
     ]],
-    ['physics', 'Physics', 'Structure across very different scales', 600, -330, 'branch', [
-      'M.Sc. in Physics of Complex Systems, University of Padua, 2022–2025. My research compares networks extracted from cosmological simulations and brain imagery.',
-      'Earlier: B.Sc. in Physics at Shiraz University, 2017–2021, followed by a first master’s year there before transferring to Padua.'
+    ['physics', 'Physics', 'Complex systems and network analysis', 600, -330, 'branch', [
+      'I completed my M.Sc. in Physics of Complex Systems at the University of Padua in 2025, after starting in 2022. My research compared networks extracted from cosmological simulations and brain imagery.',
+      'I earned my B.Sc. in Physics at Shiraz University in 2021 and studied the first year of a physics master’s there before transferring to Padua.'
     ]],
-    ['stories', 'Stories', 'Worlds made with other people', -590, 420, 'branch story', [
-      'I’ve been a professional Game Master and storyteller since 2019. A long campaign depends on other people’s choices, resolving conflicts, and keeping a shared world coherent.',
-      'Aternalex is the world I keep returning to.'
+    ['stories', 'Stories', 'Tabletop role-playing and worldbuilding', -590, 420, 'branch story', [
+      'I’ve worked as a professional Game Master and storyteller since 2019, running long-term collaborative campaigns.',
+      'My work includes narrative design, facilitating group decisions, and resolving conflicts during play. Aternalex is my own fantasy setting.'
     ]],
-    ['software', 'Personal software', 'Tools I want to use myself', 630, 400, 'branch', [
-      'A Linux desktop, a native cloud-storage client, and a different way to see a knowledge graph. Small frustrations tend to become personal software projects.'
+    ['software', 'Personal software', 'Linux tools and an Obsidian plugin', 630, 400, 'branch', [
+      'My personal projects include SyncJetty, a Google Drive client for Arch Linux; Eclipse, an Impasto-based Linux desktop; and Weighted Graph, an Obsidian plugin that visualizes link frequency.'
     ]],
-    ['gomaan', 'Gomaan', 'A runtime for collaborative screenwriting', -1120, -450, '', [
-      'Lead contributor and maintainer of the FastAPI execution service behind a LangGraph / DeepAgents screenplay workflow. Specialist agents share an execution graph with human-review gates and streamed results.',
-      'My work includes cancellation-safe streams, transactional model turns, durable execution identity, cost accounting, structured outputs, and provider error handling.'
+    ['gomaan', 'Gomaan', 'Multi-agent screenwriting backend', -1120, -450, '', [
+      'I’m a lead contributor and maintainer of Gomaan Engine, the FastAPI service that runs Gomaan’s screenwriting agents. It uses LangGraph and DeepAgents to coordinate specialist agents, stream results, and pause for human review.',
+      'My contributions include saving execution state, handling stream cancellation and model errors, tracking costs, and enforcing runtime limits.'
     ]],
-    ['decomaan', 'Decomaan', 'Film pre-production, with the director in control', -1030, -40, '', [
-      'I designed the backend foundation for AI-assisted film pre-production: resumable agent runs, signed approval gates, budget controls, and concurrent asset generation.',
-      'Director review is part of execution itself. The runtime includes idempotent retries, durable artifacts, Redis leases, circuit breakers, trajectory logging, and generation-provider failover.'
+    ['decomaan', 'Decomaan', 'AI-assisted film pre-production', -1030, -40, '', [
+      'I designed the backend foundation for Decomaan’s AI-assisted film pre-production workflows, including resumable agent runs, director approval steps, and budget controls.',
+      'My work included parallel asset generation, retry handling, saved generation results, and switching providers when a generation service failed.'
     ]],
-    ['music', 'Music assistant', 'From a rough idea to prompts and lyrics', -590, -700, '', [
-      'I developed an asynchronous Telegram assistant for shaping musical ideas into production-ready prompts and lyrics.',
-      'Isolated conversations, durable PostgreSQL checkpoints, concurrent requests, retries, and timeouts sit behind the LangChain / LangGraph workflow.'
+    ['music', 'Music Prompt Enhancer', 'Telegram assistant for prompts and lyrics', -590, -700, '', [
+      'I developed a Telegram assistant that uses LangChain and LangGraph to turn musical ideas into prompts and lyrics.',
+      'It keeps conversations separate, saves workflow state in PostgreSQL, and handles concurrent requests, retries, and timeouts.'
     ]],
-    ['mavara', 'Mavara', 'Card draws become narratives', -140, -610, '', [
-      'An AI-assisted tarot project with structured draws and narrative workflows. Its backend separates card selection, execution, and committed reading results.',
-      'A companion Next.js developer console inspects agent requests, run status, and structured responses without exposing backend credentials to the browser.'
+    ['mavara', 'Mavara', 'AI-assisted tarot reading project', -140, -610, '', [
+      'Mavara is a project in development for AI-assisted tarot readings. Its backend separates card selection, narrative generation, and storage of completed readings.',
+      'The workflow preserves a reading’s card selection across retries. Production narrative generation is not yet enabled.'
     ]],
-    ['cosmic', 'Cosmic web & brain', 'Different systems, shared topology', 1130, -480, '', [
-      'For my comparative network research at Padua, I extracted topologies from ΛCDM simulations and brain / cerebellum imagery.',
-      'I compared shortest paths, diameter, modularity, and spectral entropy: a common language for structure and connectivity across very different physical systems.'
+    ['cosmic', 'Cosmic web and brain networks', 'Comparative network analysis', 1130, -480, '', [
+      'At the University of Padua, I extracted networks from cosmological simulations based on the ΛCDM model and from brain and cerebellum imagery.',
+      'I compared shortest-path lengths, network diameter, modularity, and spectral entropy to study the structure and connectivity of these networks.'
     ]],
-    ['quantum', 'Learning quantum mechanics', 'Neural networks meet potential wells', 610, -760, '', [
-      'In 2021, I trained a convolutional neural network on synthetic two-dimensional potential wells to predict electron ground-state energies.'
+    ['quantum', 'Quantum mechanics', 'Predicting ground-state energies', 610, -760, '', [
+      'In 2021, I trained a convolutional neural network on synthetic images of two-dimensional potential wells to predict electron ground-state energies.'
     ]],
-    ['social', 'Social dynamics', 'How opinions move through networks', 1120, -30, '', [
-      'Agent-based models of social discourse, studied in 2020: polarization and cognitive-bias propagation on random and scale-free networks.'
+    ['social', 'Social dynamics', 'Agent-based models of social discourse', 1120, -30, '', [
+      'In 2020, I studied polarization and the spread of cognitive biases using agent-based models on Erdős–Rényi and scale-free networks, with varying levels of agent tolerance.'
     ]],
-    ['protein', 'Protein configurations', 'A stochastic search for structure', 110, -940, '', [
-      'In 2021, I explored hydrophobic / polar polymer folding with self-avoiding walks and minimum-energy searches.'
+    ['protein', 'Protein configurations', 'Simulating hydrophobic–polar polymer folding', 110, -940, '', [
+      'In 2021, I modeled hydrophobic–polar polymer folding using self-avoiding walks and searched for minimum-energy configurations.'
     ]],
-    ['aternalex', 'Aternalex', 'An atlas that keeps becoming a story', -1060, 540, 'story', [
-      'My own fantasy setting. Its atlas connects cities, nations, beliefs, and characters; the Opalescent Game is one of its stories.',
-      'It is built for play: a world that has to stay coherent while the people inside it make unexpected choices.'
+    ['aternalex', 'Aternalex', 'A fantasy setting for role-playing campaigns', -1060, 540, 'story', [
+      'Aternalex is my fantasy setting for tabletop role-playing campaigns. Its atlas documents cities, nations, religions, and characters.',
+      'The Opalescent Game is a campaign set in this world.'
     ]],
-    ['syncjetty', 'SyncJetty', 'Google Drive, native to my desktop', 1130, 290, '', [
-      'A native Google Drive client for Arch Linux, written in Rust. Streamed files through FUSE, offline caching, and keyboard-first controls.'
-    ], ['https://github.com/Arsalan-Namvar/syncjetty', 'Explore the source ↗']],
-    ['eclipse', 'Eclipse', 'A desktop organised around my habits', 1030, 700, '', [
-      'My personal Linux desktop, derived from Impasto and built with Hyprland and Quickshell. Configured around the way I actually work.'
-    ], ['https://github.com/Arsalan-Namvar/eclipse', 'Explore the source ↗']],
-    ['weighted', 'Weighted Graph', 'Connections have different strengths', 460, 840, '', [
-      'An Obsidian plugin that gives frequently linked notes stronger visual connections. TypeScript, weighted edges, and incremental indexing.'
-    ], ['https://github.com/Arsalan-Namvar/weighted-graph-plugin', 'Explore the source ↗']],
-    ['contact', 'Let’s talk', 'AI systems, research, or a good campaign', -120, 650, 'branch', [
-      'Based in Tehran. You can reach me by email, or find my public work on GitHub.'
+    ['syncjetty', 'SyncJetty', 'Google Drive client for Arch Linux', 1130, 290, '', [
+      'I’m developing a Google Drive client for Arch Linux in Rust. It mounts files through FUSE, downloads them on demand, and caches downloaded files locally.',
+      'A terminal interface and a GTK settings window control the same background service. Pending local changes are tracked separately from completed cloud uploads.'
+    ], ['https://github.com/Arsalan-Namvar/syncjetty', 'View source ↗']],
+    ['eclipse', 'Eclipse', 'An Impasto-based Arch Linux desktop', 1030, 700, '', [
+      'Eclipse is my personal Arch Linux desktop, forked from Impasto and built with Hyprland and Quickshell. I customize its workspaces, keyboard controls, themes, and desktop tools.'
+    ], ['https://github.com/Arsalan-Namvar/eclipse', 'View source ↗']],
+    ['weighted', 'Weighted Graph', 'Link-frequency visualization for Obsidian', 460, 840, '', [
+      'I built a TypeScript plugin for Obsidian that adjusts graph edge thickness based on the number of links between notes.',
+      'It updates the index when files change and provides controls for thickness scaling and limits.'
+    ], ['https://github.com/Arsalan-Namvar/weighted-graph-plugin', 'View source ↗']],
+    ['contact', 'Contact', 'Tehran, Iran', -120, 650, 'branch', [
+      'Email me to discuss AI engineering, software development, research, or tabletop role-playing. My public projects are on GitHub, and my professional profile is on LinkedIn.'
     ], ['mailto:arsalan.na.bs@gmail.com', 'arsalan.na.bs@gmail.com ↗']]
   ];
   const links = [
