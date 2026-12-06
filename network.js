@@ -144,7 +144,6 @@
   }));
   const byId = new Map(nodes.map(node => [node.id, node]));
   const contact = document.getElementById('contact');
-  const locationTrail = document.getElementById('location');
   const chapters = ['engineering', 'physics', 'software', 'stories'];
   const entries = new Map(chapters.map(chapter => [chapter, []]));
   const memberships = new Map();
@@ -177,23 +176,6 @@
     const transition = memberships.get(active.id).find(chapter => chapter !== currentBranch && branchPending(chapter));
     if (transition) return transition;
     return chapters.some(branchPending) ? currentBranch : null;
-  }
-  function updateLocation() {
-    const path = [byId.get('me')];
-    if (active.id !== 'me') {
-      const parent = entries.has(active.id) ? null : currentBranch;
-      if (parent) path.push(byId.get(parent));
-      path.push(active);
-    }
-    locationTrail.replaceChildren();
-    for (const [index, node] of path.entries()) {
-      if (index) locationTrail.append(document.createTextNode(' / '));
-      const link = document.createElement('a');
-      link.href = `#${node.id}`;
-      link.textContent = node.id === 'me' ? 'About' : node.title;
-      if (node === active) link.setAttribute('aria-current', 'location');
-      locationTrail.append(link);
-    }
   }
   const edges = links.map(([a, b]) => ({ a: byId.get(a), b: byId.get(b), length: Math.hypot(byId.get(a).x - byId.get(b).x, byId.get(a).y - byId.get(b).y) }));
   const camera = { x: 0, y: 0, scale: 1, tx: 0, ty: 0, ts: 1 };
@@ -286,7 +268,6 @@
     }
     focusCamera(node);
     mark();
-    updateLocation();
     document.getElementById('announcement').textContent = `${node.title} opened. ${neighbours(node).map(n => n.title).join(', ')} connected.`;
     if (moveFocus) node.button.focus({ preventScroll: true });
     wake();
@@ -422,10 +403,6 @@
       measure(node);
     }
     mark();
-    const reset = document.createElement('a');
-    reset.href = '#me';
-    reset.textContent = 'Whole network — return to About';
-    locationTrail.replaceChildren(reset);
     const left = Math.min(...nodes.map(n => n.x - n.width / 2)) - 80;
     const right = Math.max(...nodes.map(n => n.x + n.width / 2)) + 80;
     const top = Math.min(...nodes.map(n => n.y - n.height / 2)) - 60;

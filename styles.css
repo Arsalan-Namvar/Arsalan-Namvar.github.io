@@ -11,15 +11,12 @@ button:focus-visible, a:focus-visible { outline: 1px solid var(--accent); outlin
 ::selection { background: var(--accent); color: var(--bg); }
 .navigation { position: fixed; inset: 0 0 auto; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 28px 40px; background: linear-gradient(var(--bg) 35%, transparent); pointer-events: none; }
 .navigation a, .navigation nav { pointer-events: auto; }
-.home { display: flex; align-items: center; gap: 12px; font-size: 21px; letter-spacing: -1px; }
+.home { display: flex; align-items: center; gap: 12px; font-size: 21px; letter-spacing: -1px; white-space: nowrap; }
 .home span { color: var(--accent); font-size: 16px; }
 nav { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
 nav a[aria-current] { color: var(--text); }
 .cv { font-size: 14px; }
 .navigation-actions { display: flex; align-items: center; gap: 24px; font-size: 14px; }
-.location { position: fixed; top: 76px; left: 40px; right: 40px; z-index: 4; display: block; color: var(--muted); font-size: 12px; line-height: 1.6; pointer-events: none; }
-.location a { pointer-events: auto; }
-.location a[aria-current] { color: var(--text); }
 #contact { width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 28px; border: 1px solid var(--line); background: var(--bg); color: var(--text); overflow: auto; }
 #contact::backdrop { background: #090c0bba; }
 #contact form { display: flex; justify-content: flex-end; }
@@ -85,12 +82,13 @@ nav a[aria-current] { color: var(--text); }
 .no-script { position: fixed; z-index: 5; top: 20%; left: 10%; width: 80%; max-width: 600px; line-height: 1.8; }
 .no-script a { text-decoration: underline; }
 @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (max-width: 700px) {
-  .navigation { padding: 19px 18px; flex-wrap: wrap; gap: 20px; }
-  .home { font-size: 19px; }
+@media (max-width: 1000px) {
+  .navigation { padding: 19px 18px; flex-wrap: wrap; gap: 12px; }
+  .home { font-size: 19px; gap: 8px; }
   .navigation-actions { margin-left: auto; gap: 20px; }
   .navigation nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; font-size: 12px; }
-  .location { top: 104px; left: 18px; right: 18px; font-size: 11px; }
+}
+@media (max-width: 700px) {
   #contact { padding: 20px; }
   .controls { padding: 15px 16px; flex-direction: column; gap: 12px; }
   .controls p { font-size: 11px; }
